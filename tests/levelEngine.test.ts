@@ -19,6 +19,7 @@ import {
   MAX_LIVES,
   MIN_LEVEL_TIME,
   QUESTIONS_PER_LEVEL,
+  SECONDS_PER_100_POINTS,
 } from '../src/domain/constants';
 import type {
   BonusShip,
@@ -95,12 +96,13 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
       expect(getLevelSpeedMultiplier(0)).toBeCloseTo(1.0);
     });
 
-    it('computes decreasing level durations clamped at MIN_LEVEL_TIME (40s)', () => {
+    it('computes decreasing level durations clamped at MIN_LEVEL_TIME (50s)', () => {
       expect(getLevelDuration(1)).toBe(LEVEL_BASE_TIME);
-      expect(getLevelDuration(2)).toBe(58);
-      expect(getLevelDuration(3)).toBe(56);
-      expect(getLevelDuration(11)).toBe(MIN_LEVEL_TIME);
-      expect(getLevelDuration(20)).toBe(MIN_LEVEL_TIME);
+      expect(getLevelDuration(1)).toBe(90);
+      expect(getLevelDuration(2)).toBe(88);
+      expect(getLevelDuration(3)).toBe(86);
+      expect(getLevelDuration(21)).toBe(MIN_LEVEL_TIME);
+      expect(getLevelDuration(30)).toBe(MIN_LEVEL_TIME);
     });
 
     it('cycles enemy sprite variants 0..3 across levels', () => {
@@ -136,7 +138,7 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
   });
 
   describe('AC-17: 5-Question Level Advancement', () => {
-    it('advances from level 1 to level 2 after clearing 5 waves, resets levelQuestionsCompleted, updates spriteVariant, resets timer to 58s, and emits LEVEL_UP', () => {
+    it('advances from level 1 to level 2 after clearing 5 waves, resets levelQuestionsCompleted, updates spriteVariant, resets timer to 88s, and emits LEVEL_UP', () => {
       let state = createInitialState();
 
       for (let i = 1; i <= QUESTIONS_PER_LEVEL; i += 1) {
@@ -169,7 +171,7 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
           expect(state.level).toBe(2);
           expect(state.levelQuestionsCompleted).toBe(0);
           expect(state.enemySpriteVariant).toBe(1);
-          expect(state.levelTimer).toBe(58);
+          expect(state.levelTimer).toBe(88);
           expect(result.events).toContainEqual({
             type: 'LEVEL_UP',
             newLevel: 2,
@@ -181,11 +183,11 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
   });
 
   describe('AC-18: Combo Streak Time Bonus', () => {
-    it('adds +2 seconds to levelTimer on WAVE_CLEARED when combo > 1 and clamps at MAX_LEVEL_TIME (90s)', () => {
+    it('adds +2 seconds to levelTimer on WAVE_CLEARED when combo > 1 (in addition to points-to-time bonus) and clamps at MAX_LEVEL_TIME (120s)', () => {
       const initial = createInitialState();
       const question = createSampleQuestion('combo-bonus-q');
 
-      // With combo = 3 (> 1), clearing wave adds +2s
+      // With combo = 3 (> 1), clearing wave awards 300 pts (+3.0s) + combo streak (+2.0s)
       const streakState: GameState = {
         ...initial,
         combo: 3,
@@ -203,13 +205,15 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
       };
 
       const afterStreakClear = updateEngine(streakState, IDLE_INPUT, 0.05);
-      expect(afterStreakClear.state.levelTimer).toBeCloseTo(50 - 0.05 + COMBO_TIME_BONUS);
+      expect(afterStreakClear.state.levelTimer).toBeCloseTo(
+        50 - 0.05 + 3 * SECONDS_PER_100_POINTS + COMBO_TIME_BONUS
+      );
 
-      // Near cap: must never exceed MAX_LEVEL_TIME (90s)
+      // Near cap: must never exceed MAX_LEVEL_TIME (120s)
       const nearCapState: GameState = {
         ...initial,
         combo: 4,
-        levelTimer: 89.5,
+        levelTimer: 119.5,
         currentQuestion: question,
         enemies: [createEnemy({ id: 'c2', isCorrect: true, x: 382, y: 300 })],
         laser: {
@@ -225,7 +229,7 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
       const afterCapClear = updateEngine(nearCapState, IDLE_INPUT, 0.05);
       expect(afterCapClear.state.levelTimer).toBe(MAX_LEVEL_TIME);
 
-      // With combo = 1 (no streak), clearing wave does not add bonus time
+      // With combo = 1 (no streak), clearing wave adds only the +1.0s point bonus, not the +2s streak bonus
       const noStreakState: GameState = {
         ...initial,
         combo: 1,
@@ -243,7 +247,9 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
       };
 
       const afterNoStreakClear = updateEngine(noStreakState, IDLE_INPUT, 0.05);
-      expect(afterNoStreakClear.state.levelTimer).toBeCloseTo(50 - 0.05);
+      expect(afterNoStreakClear.state.levelTimer).toBeCloseTo(
+        50 - 0.05 + 1 * SECONDS_PER_100_POINTS
+      );
     });
   });
 
@@ -334,6 +340,7 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
         type: 'EXTRA_LIFE_GAINED',
         lives: 4,
         points: BONUS_SHIP_POINTS,
+        timeBonus: 2.5,
       });
       expect(hitResult.events.some((e) => e.type === 'HIT_INCORRECT')).toBe(false);
 
@@ -348,6 +355,7 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
         type: 'EXTRA_LIFE_GAINED',
         lives: MAX_LIVES,
         points: BONUS_SHIP_POINTS,
+        timeBonus: 2.5,
       });
     });
   });
@@ -391,6 +399,127 @@ describe('Level Progression, Countdown Timer & Bonus 1-UP Ship (SPEC_03)', () =>
         expect(enemy.x).toBeGreaterThanOrEqual(40);
         expect(enemy.x).toBeLessThanOrEqual(ARENA_WIDTH - 40 - ENEMY_WIDTH);
       }
+    });
+  });
+
+  describe('AC-33: Updated Level Duration Curve (SPEC_03B)', () => {
+    it('returns 90s for level 1, 88s for level 2, and clamps high levels at MIN_LEVEL_TIME (50s)', () => {
+      expect(LEVEL_BASE_TIME).toBe(90);
+      expect(MIN_LEVEL_TIME).toBe(50);
+      expect(MAX_LEVEL_TIME).toBe(120);
+      expect(SECONDS_PER_100_POINTS).toBe(1.0);
+
+      expect(getLevelDuration(1)).toBe(90);
+      expect(getLevelDuration(2)).toBe(88);
+      expect(getLevelDuration(21)).toBe(50);
+      expect(getLevelDuration(50)).toBe(50);
+    });
+  });
+
+  describe('AC-34: Extra Seconds per Points Earned on Correct Hits (SPEC_03B)', () => {
+    it('adds +1.0s for 100 pts, +3.0s for 300 pts (combo 3), emits timeBonus, and clamps at MAX_LEVEL_TIME (120s)', () => {
+      const initial = createInitialState();
+      const question = createSampleQuestion('pt-bonus-q');
+
+      // 100 pts at combo 1 -> +1.0s (keep a second correct enemy alive so WAVE_CLEARED does not fire)
+      const hit100State: GameState = {
+        ...initial,
+        combo: 1,
+        levelTimer: 60,
+        currentQuestion: question,
+        enemies: [
+          createEnemy({ id: 'c-1', isCorrect: true, x: 382, y: 300 }),
+          createEnemy({ id: 'c-2', isCorrect: true, x: 100, y: 150 }),
+        ],
+        laser: {
+          x: 392,
+          y: 340,
+          width: LASER_VERTICAL_WIDTH,
+          height: LASER_VERTICAL_HEIGHT,
+          direction: 'UP',
+          active: true,
+        },
+      };
+
+      const after100 = updateEngine(hit100State, IDLE_INPUT, 0.05);
+      expect(after100.state.levelTimer).toBeCloseTo(60 - 0.05 + 1.0);
+      expect(after100.events).toContainEqual({
+        type: 'HIT_CORRECT',
+        enemyId: 'c-1',
+        term: 'Debugging',
+        timeBonus: 1.0,
+      });
+
+      // 300 pts at combo 3 -> +3.0s
+      const hit300State: GameState = {
+        ...hit100State,
+        combo: 3,
+        levelTimer: 70,
+      };
+
+      const after300 = updateEngine(hit300State, IDLE_INPUT, 0.05);
+      expect(after300.state.levelTimer).toBeCloseTo(70 - 0.05 + 3.0);
+      expect(after300.events).toContainEqual({
+        type: 'HIT_CORRECT',
+        enemyId: 'c-1',
+        term: 'Debugging',
+        timeBonus: 3.0,
+      });
+
+      // Clamped cleanly at MAX_LEVEL_TIME (120s)
+      const nearMaxState: GameState = {
+        ...hit100State,
+        combo: 5,
+        levelTimer: 118,
+      };
+      const afterMax = updateEngine(nearMaxState, IDLE_INPUT, 0.05);
+      expect(afterMax.state.levelTimer).toBe(MAX_LEVEL_TIME);
+    });
+  });
+
+  describe('AC-35: Extra Seconds on 1-UP Bonus Ship Points (SPEC_03B)', () => {
+    it('adds +2.5s to levelTimer when shooting the 1-UP BonusShip (250 pts) and clamps at 120s', () => {
+      const initial = createInitialState();
+      const bonusShip: BonusShip = {
+        x: 384,
+        y: BONUS_SHIP_Y,
+        width: BONUS_SHIP_WIDTH,
+        height: BONUS_SHIP_HEIGHT,
+        vx: 0,
+        active: true,
+      };
+
+      const stateWithBonus: GameState = {
+        ...initial,
+        levelTimer: 75,
+        bonusShip,
+        laser: {
+          x: 392,
+          y: BONUS_SHIP_Y + 30,
+          width: LASER_VERTICAL_WIDTH,
+          height: LASER_VERTICAL_HEIGHT,
+          direction: 'UP',
+          active: true,
+        },
+      };
+
+      const hitResult = updateEngine(stateWithBonus, IDLE_INPUT, 0.05);
+      expect(hitResult.state.levelTimer).toBeCloseTo(75 - 0.05 + 2.5);
+      expect(hitResult.state.player.lives).toBe(4);
+      expect(hitResult.events).toContainEqual({
+        type: 'EXTRA_LIFE_GAINED',
+        lives: 4,
+        points: BONUS_SHIP_POINTS,
+        timeBonus: 2.5,
+      });
+
+      // Clamp at 120s
+      const nearMaxBonusState: GameState = {
+        ...stateWithBonus,
+        levelTimer: 119,
+      };
+      const cappedResult = updateEngine(nearMaxBonusState, IDLE_INPUT, 0.05);
+      expect(cappedResult.state.levelTimer).toBe(MAX_LEVEL_TIME);
     });
   });
 });

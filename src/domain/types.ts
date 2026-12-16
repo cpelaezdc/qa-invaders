@@ -61,13 +61,13 @@ export interface BonusShip extends Rect {
 
 export type EngineEvent =
   | { type: 'LASER_FIRED' }
-  | { type: 'HIT_CORRECT'; enemyId: string; term: string }
+  | { type: 'HIT_CORRECT'; enemyId: string; term: string; timeBonus?: number }
   | { type: 'HIT_INCORRECT'; enemyId: string; term: string }
   | { type: 'PLAYER_COLLISION'; enemyId: string }
   | { type: 'WAVE_CLEARED'; questionId: string; scoreAwarded: number }
   | { type: 'FEEDBACK_TRIGGERED'; message: string }
   | { type: 'LEVEL_UP'; newLevel: number; spriteVariant: number }
-  | { type: 'EXTRA_LIFE_GAINED'; lives: number; points: number }
+  | { type: 'EXTRA_LIFE_GAINED'; lives: number; points: number; timeBonus?: number }
   | { type: 'GAME_OVER' };
 
 export interface GameState {
