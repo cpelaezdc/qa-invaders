@@ -27,3 +27,21 @@ export const INITIAL_COMBO = 1;
 export const MAX_COMBO = 5;
 
 export const FEEDBACK_DURATION = 2.0;
+
+export const INITIAL_LEVEL = 1;
+export const QUESTIONS_PER_LEVEL = 5;
+export const LEVEL_SPEED_INCREMENT = 0.2;
+export const ENEMY_SPRITE_VARIANTS = 4;
+
+export const LEVEL_BASE_TIME = 60;
+export const LEVEL_TIME_DECREMENT = 2;
+export const MIN_LEVEL_TIME = 40;
+export const MAX_LEVEL_TIME = 90;
+export const COMBO_TIME_BONUS = 2;
+
+export const BONUS_SHIP_WIDTH = 32;
+export const BONUS_SHIP_HEIGHT = 20;
+export const BONUS_SHIP_Y = 44;
+export const BONUS_SHIP_SPEED = 260;
+export const BONUS_SHIP_POINTS = 250;
+export const BONUS_SPAWN_INTERVAL = 18;

@@ -54,6 +54,11 @@ export interface EnemyShip extends Rect {
   active: boolean;
 }
 
+export interface BonusShip extends Rect {
+  vx: number;
+  active: boolean;
+}
+
 export type EngineEvent =
   | { type: 'LASER_FIRED' }
   | { type: 'HIT_CORRECT'; enemyId: string; term: string }
@@ -61,6 +66,8 @@ export type EngineEvent =
   | { type: 'PLAYER_COLLISION'; enemyId: string }
   | { type: 'WAVE_CLEARED'; questionId: string; scoreAwarded: number }
   | { type: 'FEEDBACK_TRIGGERED'; message: string }
+  | { type: 'LEVEL_UP'; newLevel: number; spriteVariant: number }
+  | { type: 'EXTRA_LIFE_GAINED'; lives: number; points: number }
   | { type: 'GAME_OVER' };
 
 export interface GameState {
@@ -78,6 +85,12 @@ export interface GameState {
   feedbackMessage: string | null;
   feedbackTimer: number;
   waveScore?: number;
+  level: number;
+  levelQuestionsCompleted: number;
+  levelTimer: number;
+  enemySpriteVariant: number;
+  bonusShip: BonusShip | null;
+  bonusSpawnTimer: number;
 }
 
 export interface EngineUpdateResult {

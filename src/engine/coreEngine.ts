@@ -2,10 +2,18 @@ import {
   ARENA_HEIGHT,
   ARENA_WIDTH,
   BASE_HIT_POINTS,
+  BONUS_SHIP_HEIGHT,
+  BONUS_SHIP_POINTS,
+  BONUS_SHIP_SPEED,
+  BONUS_SHIP_WIDTH,
+  BONUS_SHIP_Y,
+  BONUS_SPAWN_INTERVAL,
+  COMBO_TIME_BONUS,
   ENEMY_PATROL_MAX_Y,
   ENEMY_PATROL_MIN_Y,
   FEEDBACK_DURATION,
   INITIAL_COMBO,
+  INITIAL_LEVEL,
   INITIAL_LIVES,
   INVULNERABILITY_DURATION,
   LASER_HORIZONTAL_HEIGHT,
@@ -13,14 +21,19 @@ import {
   LASER_SPEED,
   LASER_VERTICAL_HEIGHT,
   LASER_VERTICAL_WIDTH,
+  LEVEL_BASE_TIME,
   MAX_COMBO,
+  MAX_LEVEL_TIME,
+  MAX_LIVES,
   PLAYER_HEIGHT,
   PLAYER_INITIAL_X,
   PLAYER_INITIAL_Y,
   PLAYER_SPEED,
   PLAYER_WIDTH,
+  QUESTIONS_PER_LEVEL,
 } from '../domain/constants';
 import type {
+  BonusShip,
   Direction,
   EnemyShip,
   EngineEvent,
@@ -32,6 +45,7 @@ import type {
   PlayerShip,
 } from '../domain/types';
 import { checkAABBCollision } from './collision';
+import { getEnemySpriteVariant, getLevelDuration } from './levelEngine';
 
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
@@ -99,6 +113,12 @@ export function createInitialState(): GameState {
     feedbackMessage: null,
     feedbackTimer: 0,
     waveScore: 0,
+    level: INITIAL_LEVEL,
+    levelQuestionsCompleted: 0,
+    levelTimer: LEVEL_BASE_TIME,
+    enemySpriteVariant: 0,
+    bonusShip: null,
+    bonusSpawnTimer: BONUS_SPAWN_INTERVAL,
   };
 }
 
@@ -123,15 +143,53 @@ export function updateEngine(
   let totalShots = state.totalShots;
   let correctHits = state.correctHits;
   let waveScore = state.waveScore ?? 0;
-  let feedbackTimer = Math.max(0, state.feedbackTimer - deltaTime);
-  let feedbackMessage: string | null =
-    feedbackTimer === 0 ? null : state.feedbackMessage;
+  let level = state.level;
+  let levelQuestionsCompleted = state.levelQuestionsCompleted;
+  let levelTimer = Math.max(0, state.levelTimer - deltaTime);
+  let enemySpriteVariant = state.enemySpriteVariant;
+  let bonusSpawnTimer = state.bonusSpawnTimer;
 
   // Clone mutable entities to preserve immutability of the input state
   const player: PlayerShip = { ...state.player };
   const enemies: EnemyShip[] = state.enemies.map((enemy) => ({ ...enemy }));
   const usedQuestionIds: string[] = [...state.usedQuestionIds];
   let laser: LaserBeam | null = state.laser ? { ...state.laser } : null;
+  let bonusShip: BonusShip | null = state.bonusShip ? { ...state.bonusShip } : null;
+
+  let feedbackTimer = Math.max(0, state.feedbackTimer - deltaTime);
+  let feedbackMessage: string | null =
+    feedbackTimer === 0 ? null : state.feedbackMessage;
+
+  // 0. Check level countdown timer expiration
+  if (levelTimer === 0) {
+    status = 'GAME_OVER';
+    events.push({ type: 'GAME_OVER' });
+    return {
+      state: {
+        status,
+        player,
+        laser,
+        enemies,
+        score,
+        combo,
+        questionsAnswered,
+        totalShots,
+        correctHits,
+        currentQuestion: state.currentQuestion,
+        usedQuestionIds,
+        feedbackMessage,
+        feedbackTimer,
+        waveScore,
+        level,
+        levelQuestionsCompleted,
+        levelTimer,
+        enemySpriteVariant,
+        bonusShip,
+        bonusSpawnTimer,
+      },
+      events,
+    };
+  }
 
   // 1. Update invulnerability timer
   player.invulnerableTimer = Math.max(0, player.invulnerableTimer - deltaTime);
@@ -191,7 +249,28 @@ export function updateEngine(
     }
   }
 
-  // 4. Advance existing active laser and deactivate if completely outside arena bounds
+  // 4. Update or spawn the fast 1-UP Bonus Ship
+  if (bonusShip && bonusShip.active) {
+    bonusShip.x += bonusShip.vx * deltaTime;
+    if (bonusShip.x > ARENA_WIDTH || bonusShip.x + bonusShip.width < 0) {
+      bonusShip = null;
+    }
+  } else {
+    bonusSpawnTimer = Math.max(0, bonusSpawnTimer - deltaTime);
+    if (bonusSpawnTimer === 0) {
+      bonusShip = {
+        x: 0,
+        y: BONUS_SHIP_Y,
+        width: BONUS_SHIP_WIDTH,
+        height: BONUS_SHIP_HEIGHT,
+        vx: BONUS_SHIP_SPEED,
+        active: true,
+      };
+      bonusSpawnTimer = BONUS_SPAWN_INTERVAL;
+    }
+  }
+
+  // 5. Advance existing active laser and deactivate if completely outside arena bounds
   if (laser && laser.active) {
     const laserDistance = LASER_SPEED * deltaTime;
     switch (laser.direction) {
@@ -214,14 +293,29 @@ export function updateEngine(
     }
   }
 
-  // 5. Spawn new laser when fire is active and no laser is currently active
+  // 6. Spawn new laser when fire is active and no laser is currently active
   if (input.fire && (!laser || !laser.active)) {
     laser = createLaserFromPlayer(player);
     totalShots += 1;
     events.push({ type: 'LASER_FIRED' });
   }
 
-  // 6. Resolve laser-vs-enemy AABB collisions (at most one enemy hit per laser)
+  // 7. Resolve laser-vs-bonusShip AABB collision
+  if (laser && laser.active && bonusShip && bonusShip.active) {
+    if (checkAABBCollision(laser, bonusShip)) {
+      laser.active = false;
+      bonusShip = null;
+      player.lives = Math.min(MAX_LIVES, player.lives + 1);
+      score += BONUS_SHIP_POINTS;
+      events.push({
+        type: 'EXTRA_LIFE_GAINED',
+        lives: player.lives,
+        points: BONUS_SHIP_POINTS,
+      });
+    }
+  }
+
+  // 8. Resolve laser-vs-enemy AABB collisions (at most one enemy hit per laser)
   if (laser && laser.active) {
     for (const enemy of enemies) {
       if (!enemy.active) continue;
@@ -257,6 +351,23 @@ export function updateEngine(
                 scoreAwarded: waveScore,
               });
               waveScore = 0;
+
+              if (state.combo > 1) {
+                levelTimer = Math.min(MAX_LEVEL_TIME, levelTimer + COMBO_TIME_BONUS);
+              }
+
+              levelQuestionsCompleted += 1;
+              if (levelQuestionsCompleted >= QUESTIONS_PER_LEVEL) {
+                level += 1;
+                levelQuestionsCompleted = 0;
+                enemySpriteVariant = getEnemySpriteVariant(level);
+                levelTimer = getLevelDuration(level);
+                events.push({
+                  type: 'LEVEL_UP',
+                  newLevel: level,
+                  spriteVariant: enemySpriteVariant,
+                });
+              }
             }
           }
         } else {
@@ -287,7 +398,7 @@ export function updateEngine(
     }
   }
 
-  // 7. Resolve player-vs-enemy physical collision while vulnerable
+  // 9. Resolve player-vs-enemy physical collision while vulnerable
   if (status === 'PLAYING' && player.invulnerableTimer <= 0) {
     for (const enemy of enemies) {
       if (!enemy.active) continue;
@@ -325,6 +436,12 @@ export function updateEngine(
       feedbackMessage,
       feedbackTimer,
       waveScore,
+      level,
+      levelQuestionsCompleted,
+      levelTimer,
+      enemySpriteVariant,
+      bonusShip,
+      bonusSpawnTimer,
     },
     events,
   };
