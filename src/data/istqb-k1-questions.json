@@ -4,7 +4,9 @@
     "chapter": 1,
     "kLevel": "K1",
     "prompt": "Which development activity finds, analyzes, and fixes the cause of a failure in code?",
-    "correctTerms": ["Debugging"],
+    "correctTerms": [
+      "Debugging"
+    ],
     "distractors": [
       {
         "term": "Dynamic Testing",
@@ -29,7 +31,9 @@
     "chapter": 1,
     "kLevel": "K1",
     "prompt": "What is a human action that produces an incorrect result in a work product?",
-    "correctTerms": ["Error"],
+    "correctTerms": [
+      "Error"
+    ],
     "distractors": [
       {
         "term": "Defect",
@@ -54,7 +58,9 @@
     "chapter": 1,
     "kLevel": "K1",
     "prompt": "Which testing principle states that testing all combinations of inputs and preconditions is infeasible except for trivial cases?",
-    "correctTerms": ["Exhaustive Testing Is Impossible"],
+    "correctTerms": [
+      "Exhaustive Testing Is Impossible"
+    ],
     "distractors": [
       {
         "term": "Early Testing Saves Time",
@@ -79,7 +85,10 @@
     "chapter": 1,
     "kLevel": "K1",
     "prompt": "Which two concepts distinguish building the system right from building the right system?",
-    "correctTerms": ["Verification", "Validation"],
+    "correctTerms": [
+      "Verification",
+      "Validation"
+    ],
     "distractors": [
       {
         "term": "Debugging",
@@ -100,11 +109,503 @@
     ]
   },
   {
+    "id": "ch1-05",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "What term describes an imperfection or deficiency in a work product where it does not meet its requirements or specifications?",
+    "correctTerms": [
+      "Defect"
+    ],
+    "distractors": [
+      {
+        "term": "Error",
+        "explanation": "An error is the human mistake that introduces a defect into a work product."
+      },
+      {
+        "term": "Failure",
+        "explanation": "A failure is the runtime manifestation when a defect is executed."
+      },
+      {
+        "term": "Test Condition",
+        "explanation": "A test condition is an aspect of the test basis relevant to achieving a test objective."
+      },
+      {
+        "term": "Test Basis",
+        "explanation": "The test basis is the body of knowledge used as the foundation for test analysis."
+      }
+    ]
+  },
+  {
+    "id": "ch1-06",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "What is an observable event in which a component or system does not perform a required function within specified limits?",
+    "correctTerms": [
+      "Failure"
+    ],
+    "distractors": [
+      {
+        "term": "Error",
+        "explanation": "An error is a human action that produces an incorrect result, not a runtime event."
+      },
+      {
+        "term": "Defect",
+        "explanation": "A defect is a static flaw inside code or documentation before execution."
+      },
+      {
+        "term": "Root Cause",
+        "explanation": "A root cause is the underlying reason why an error occurred in the first place."
+      },
+      {
+        "term": "Mistake",
+        "explanation": "Mistake is a synonym for human error, not an execution deviation."
+      }
+    ]
+  },
+  {
+    "id": "ch1-07",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which term refers to the fundamental reason behind the occurrence of a problem whose removal prevents recurrence?",
+    "correctTerms": [
+      "Root Cause"
+    ],
+    "distractors": [
+      {
+        "term": "Failure",
+        "explanation": "A failure is the visible symptom during execution, not the underlying cause."
+      },
+      {
+        "term": "Test Oracle",
+        "explanation": "A test oracle is a source used to determine expected results."
+      },
+      {
+        "term": "Defect Density",
+        "explanation": "Defect density measures the number of defects per size unit of a work product."
+      },
+      {
+        "term": "Traceability",
+        "explanation": "Traceability links test basis items with testware and defects."
+      }
+    ]
+  },
+  {
+    "id": "ch1-08",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which testing principle states that testing can prove defects exist, but cannot prove there are no defects?",
+    "correctTerms": [
+      "Testing Shows Presence of Defects"
+    ],
+    "distractors": [
+      {
+        "term": "Exhaustive Testing Is Impossible",
+        "explanation": "Exhaustive testing addresses the infeasibility of testing every input combination."
+      },
+      {
+        "term": "Tests Wear Out",
+        "explanation": "Tests wearing out explains why unchanged test suites lose effectiveness."
+      },
+      {
+        "term": "Absence-of-Errors Fallacy",
+        "explanation": "The absence-of-errors fallacy warns that bug-free software may still fail user needs."
+      },
+      {
+        "term": "Defects Cluster Together",
+        "explanation": "Defect clustering describes uneven distribution of defects across modules."
+      }
+    ]
+  },
+  {
+    "id": "ch1-09",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which testing principle emphasizes starting static and dynamic test activities as soon as possible to prevent costly rework?",
+    "correctTerms": [
+      "Early Testing Saves Time and Money"
+    ],
+    "distractors": [
+      {
+        "term": "Testing Is Context Dependent",
+        "explanation": "Context dependence states that test approaches adapt to each domain."
+      },
+      {
+        "term": "Tests Wear Out",
+        "explanation": "Tests wearing out refers to repeating identical tests without updates."
+      },
+      {
+        "term": "Defects Cluster Together",
+        "explanation": "Defect clustering refers to defects concentrating in specific components."
+      },
+      {
+        "term": "Absence-of-Errors Fallacy",
+        "explanation": "The absence-of-errors fallacy concerns usability and business value."
+      }
+    ]
+  },
+  {
+    "id": "ch1-10",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which testing principle reflects the Pareto observation that a small number of modules usually contains most pre-release defects?",
+    "correctTerms": [
+      "Defects Cluster Together"
+    ],
+    "distractors": [
+      {
+        "term": "Exhaustive Testing Is Impossible",
+        "explanation": "Exhaustive testing deals with infinite input and path combinations."
+      },
+      {
+        "term": "Early Testing Saves Time and Money",
+        "explanation": "Early testing focuses on finding defects earlier in the lifecycle."
+      },
+      {
+        "term": "Testing Is Context Dependent",
+        "explanation": "Context dependence means safety-critical and e-commerce apps are tested differently."
+      },
+      {
+        "term": "Testing Shows Presence of Defects",
+        "explanation": "This principle states testing reduces risk of undiscovered defects but cannot prove zero bugs."
+      }
+    ]
+  },
+  {
+    "id": "ch1-11",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which testing principle explains why repeating the exact same test cases over and over eventually stops finding new defects?",
+    "correctTerms": [
+      "Tests Wear Out"
+    ],
+    "distractors": [
+      {
+        "term": "Defects Cluster Together",
+        "explanation": "Defect clustering refers to defects concentrating in a few complex modules."
+      },
+      {
+        "term": "Absence-of-Errors Fallacy",
+        "explanation": "The absence-of-errors fallacy addresses building a system that users do not want."
+      },
+      {
+        "term": "Early Testing Saves Time and Money",
+        "explanation": "Early testing emphasizes shifting QA activities toward requirements."
+      },
+      {
+        "term": "Exhaustive Testing Is Impossible",
+        "explanation": "Exhaustive testing concerns the impossibility of testing every combination."
+      }
+    ]
+  },
+  {
+    "id": "ch1-12",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which testing principle states that safety-critical aviation software and an e-commerce website require different test approaches?",
+    "correctTerms": [
+      "Testing Is Context Dependent"
+    ],
+    "distractors": [
+      {
+        "term": "Tests Wear Out",
+        "explanation": "Tests wearing out concerns updating test data and scenarios over time."
+      },
+      {
+        "term": "Defects Cluster Together",
+        "explanation": "Defect clustering deals with defect concentration in specific modules."
+      },
+      {
+        "term": "Testing Shows Presence of Defects",
+        "explanation": "This principle states testing proves defects exist rather than proving perfection."
+      },
+      {
+        "term": "Early Testing Saves Time and Money",
+        "explanation": "Early testing focuses on finding defects early in the SDLC."
+      }
+    ]
+  },
+  {
+    "id": "ch1-13",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which testing principle warns that finding and fixing many defects does not help if the built system is unusable or fails stakeholder needs?",
+    "correctTerms": [
+      "Absence-of-Errors Fallacy"
+    ],
+    "distractors": [
+      {
+        "term": "Testing Shows Presence of Defects",
+        "explanation": "This principle states testing cannot prove a system is 100% defect-free."
+      },
+      {
+        "term": "Exhaustive Testing Is Impossible",
+        "explanation": "Exhaustive testing concerns combinatorial explosion of inputs."
+      },
+      {
+        "term": "Tests Wear Out",
+        "explanation": "Tests wearing out explains why identical test suites lose detection power."
+      },
+      {
+        "term": "Defects Cluster Together",
+        "explanation": "Defect clustering refers to uneven defect distribution."
+      }
+    ]
+  },
+  {
+    "id": "ch1-14",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which two concepts distinguish process-oriented preventive activities from product-oriented corrective testing activities?",
+    "correctTerms": [
+      "Quality Assurance",
+      "Quality Control"
+    ],
+    "distractors": [
+      {
+        "term": "Test Monitoring",
+        "explanation": "Test monitoring tracks test progress against the schedule."
+      },
+      {
+        "term": "Debugging",
+        "explanation": "Debugging fixes code defects rather than defining quality governance."
+      },
+      {
+        "term": "Configuration Management",
+        "explanation": "Configuration management controls versions of software artifacts."
+      },
+      {
+        "term": "Impact Analysis",
+        "explanation": "Impact analysis evaluates the scope of changes on existing components."
+      }
+    ]
+  },
+  {
+    "id": "ch1-15",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which two test process activities define test objectives and approach, and compare actual progress against the plan?",
+    "correctTerms": [
+      "Test Planning",
+      "Test Monitoring"
+    ],
+    "distractors": [
+      {
+        "term": "Test Execution",
+        "explanation": "Test execution runs test cases and compares actual results with expected results."
+      },
+      {
+        "term": "Test Completion",
+        "explanation": "Test completion archives testware and summarizes lessons learned at project end."
+      },
+      {
+        "term": "Debugging",
+        "explanation": "Debugging is a development activity to locate and repair defects."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects code without executing it."
+      }
+    ]
+  },
+  {
+    "id": "ch1-16",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which two test process activities determine 'what to test' via test conditions and elaborate 'how to test' via test cases?",
+    "correctTerms": [
+      "Test Analysis",
+      "Test Design"
+    ],
+    "distractors": [
+      {
+        "term": "Test Planning",
+        "explanation": "Test planning defines scope, resources, and schedule rather than test cases."
+      },
+      {
+        "term": "Test Execution",
+        "explanation": "Test execution runs prepared tests against the test object."
+      },
+      {
+        "term": "Test Completion",
+        "explanation": "Test completion consolidates final reports and archives test environments."
+      },
+      {
+        "term": "Defect Triage",
+        "explanation": "Defect triage prioritizes reported defects for resolution."
+      }
+    ]
+  },
+  {
+    "id": "ch1-17",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which two test process activities create testware and test data, and run test suites to log actual outcomes?",
+    "correctTerms": [
+      "Test Implementation",
+      "Test Execution"
+    ],
+    "distractors": [
+      {
+        "term": "Test Analysis",
+        "explanation": "Test analysis examines the test basis to identify testable features."
+      },
+      {
+        "term": "Test Planning",
+        "explanation": "Test planning establishes overall test objectives and resource allocation."
+      },
+      {
+        "term": "Test Completion",
+        "explanation": "Test completion occurs after execution ends to finalize reports."
+      },
+      {
+        "term": "Risk Assessment",
+        "explanation": "Risk assessment evaluates likelihood and impact of identified risks."
+      }
+    ]
+  },
+  {
+    "id": "ch1-18",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which concept defines the primary goals of testing, such as finding defects, reducing residual risk, and verifying requirements?",
+    "correctTerms": [
+      "Test Objectives"
+    ],
+    "distractors": [
+      {
+        "term": "Test Oracle",
+        "explanation": "A test oracle is a source used to determine expected outcomes."
+      },
+      {
+        "term": "Defect Density",
+        "explanation": "Defect density measures the ratio of defects to module size."
+      },
+      {
+        "term": "Configuration Item",
+        "explanation": "A configuration item is an artifact placed under version control."
+      },
+      {
+        "term": "Root Cause",
+        "explanation": "A root cause is the fundamental source of an error."
+      }
+    ]
+  },
+  {
+    "id": "ch1-19",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "What collective term refers to work products produced during the test process, such as test plans, test cases, and test scripts?",
+    "correctTerms": [
+      "Testware"
+    ],
+    "distractors": [
+      {
+        "term": "Test Basis",
+        "explanation": "The test basis consists of requirements and specifications used to derive tests."
+      },
+      {
+        "term": "Test Object",
+        "explanation": "The test object is the component or system being tested."
+      },
+      {
+        "term": "Source Code",
+        "explanation": "Source code is the application implementation produced by developers."
+      },
+      {
+        "term": "Release Notes",
+        "explanation": "Release notes summarize changes delivered to end users."
+      }
+    ]
+  },
+  {
+    "id": "ch1-20",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "What capability establishes bidirectional links between test basis elements, test cases, execution results, and defects?",
+    "correctTerms": [
+      "Traceability"
+    ],
+    "distractors": [
+      {
+        "term": "Debugging",
+        "explanation": "Debugging locates and repairs defects in source code."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects code structure without executing tests."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing anticipates defects based on tester intuition."
+      },
+      {
+        "term": "Alpha Testing",
+        "explanation": "Alpha testing is simulated operational testing at the developer site."
+      }
+    ]
+  },
+  {
+    "id": "ch1-21",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which Agile practice makes quality a shared responsibility where any team member with the right skills can perform testing tasks?",
+    "correctTerms": [
+      "Whole-Team Approach"
+    ],
+    "distractors": [
+      {
+        "term": "Independent Test Team",
+        "explanation": "An independent test team separates testers from the delivery team."
+      },
+      {
+        "term": "Waterfall Model",
+        "explanation": "The waterfall model organizes development into sequential phases."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis evaluates code without executing software."
+      },
+      {
+        "term": "Maintenance Testing",
+        "explanation": "Maintenance testing verifies changes to an operational system."
+      }
+    ]
+  },
+  {
+    "id": "ch1-22",
+    "chapter": 1,
+    "kLevel": "K1",
+    "prompt": "Which principle separates the author of a work product from the person testing it to reduce cognitive bias when finding defects?",
+    "correctTerms": [
+      "Independence of Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Pair Programming",
+        "explanation": "Pair programming involves two developers writing code together at one workstation."
+      },
+      {
+        "term": "Test Estimation",
+        "explanation": "Test estimation predicts the effort and duration required for test work."
+      },
+      {
+        "term": "Defect Triage",
+        "explanation": "Defect triage prioritizes reported anomalies for resolution."
+      },
+      {
+        "term": "Configuration Management",
+        "explanation": "Configuration management controls versions of software artifacts."
+      }
+    ]
+  },
+  {
     "id": "ch2-01",
     "chapter": 2,
     "kLevel": "K1",
     "prompt": "Which approach emphasizes performing testing activities earlier in the software development lifecycle?",
-    "correctTerms": ["Shift-Left"],
+    "correctTerms": [
+      "Shift-Left"
+    ],
     "distractors": [
       {
         "term": "Maintenance Testing",
@@ -129,7 +630,9 @@
     "chapter": 2,
     "kLevel": "K1",
     "prompt": "Which test type verifies that a previously reported defect has been successfully fixed?",
-    "correctTerms": ["Confirmation Testing"],
+    "correctTerms": [
+      "Confirmation Testing"
+    ],
     "distractors": [
       {
         "term": "Regression Testing",
@@ -154,7 +657,9 @@
     "chapter": 2,
     "kLevel": "K1",
     "prompt": "Which test type checks that code or environment changes have not introduced unintended side effects in unchanged areas?",
-    "correctTerms": ["Regression Testing"],
+    "correctTerms": [
+      "Regression Testing"
+    ],
     "distractors": [
       {
         "term": "Confirmation Testing",
@@ -179,7 +684,10 @@
     "chapter": 2,
     "kLevel": "K1",
     "prompt": "Which two test levels focus on testing isolated modules and testing interactions between modules?",
-    "correctTerms": ["Component Testing", "Component Integration Testing"],
+    "correctTerms": [
+      "Component Testing",
+      "Component Integration Testing"
+    ],
     "distractors": [
       {
         "term": "Acceptance Testing",
@@ -200,11 +708,421 @@
     ]
   },
   {
+    "id": "ch2-05",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which test level evaluates the overall behavior and end-to-end capabilities of a complete, integrated product?",
+    "correctTerms": [
+      "System Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Component Testing",
+        "explanation": "Component testing verifies individual classes or modules in isolation."
+      },
+      {
+        "term": "Component Integration Testing",
+        "explanation": "Component integration testing focuses only on interfaces between internal modules."
+      },
+      {
+        "term": "Unit Testing",
+        "explanation": "Unit testing is a synonym for component testing of isolated code units."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects code without running the integrated system."
+      }
+    ]
+  },
+  {
+    "id": "ch2-06",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which test level focuses on testing interfaces and data exchanges between separate systems or external microservices?",
+    "correctTerms": [
+      "System Integration Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Component Testing",
+        "explanation": "Component testing checks single isolated modules."
+      },
+      {
+        "term": "Acceptance Testing",
+        "explanation": "Acceptance testing validates business readiness for end users."
+      },
+      {
+        "term": "Alpha Testing",
+        "explanation": "Alpha testing is user acceptance testing at the vendor's premises."
+      },
+      {
+        "term": "Usability Testing",
+        "explanation": "Usability testing evaluates user interface ease of use."
+      }
+    ]
+  },
+  {
+    "id": "ch2-07",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which test level focuses on validating whether a system is ready for deployment and operational use by business stakeholders?",
+    "correctTerms": [
+      "Acceptance Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Component Testing",
+        "explanation": "Component testing verifies individual code modules."
+      },
+      {
+        "term": "Component Integration Testing",
+        "explanation": "Component integration testing checks interactions between software modules."
+      },
+      {
+        "term": "Statement Testing",
+        "explanation": "Statement testing is a white-box code coverage technique."
+      },
+      {
+        "term": "Debugging",
+        "explanation": "Debugging is a developer activity to fix defects."
+      }
+    ]
+  },
+  {
+    "id": "ch2-08",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which two forms of acceptance testing are conducted at the developer's site versus at the customer's own environment?",
+    "correctTerms": [
+      "Alpha Testing",
+      "Beta Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Component Testing",
+        "explanation": "Component testing is performed by developers on isolated code units."
+      },
+      {
+        "term": "Static Testing",
+        "explanation": "Static testing reviews documents or code without execution."
+      },
+      {
+        "term": "White-Box Testing",
+        "explanation": "White-box testing derives tests from internal code structure."
+      },
+      {
+        "term": "Branch Testing",
+        "explanation": "Branch testing measures control-flow coverage in code."
+      }
+    ]
+  },
+  {
+    "id": "ch2-09",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which test type evaluates the behaviors and features that a component or system is expected to perform?",
+    "correctTerms": [
+      "Functional Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Non-Functional Testing",
+        "explanation": "Non-functional testing evaluates quality attributes like speed, usability, and security."
+      },
+      {
+        "term": "White-Box Testing",
+        "explanation": "White-box testing derives tests from internal implementation structure."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis evaluates code quality without executing functions."
+      },
+      {
+        "term": "Performance Testing",
+        "explanation": "Performance testing is a specific subtype of non-functional testing."
+      }
+    ]
+  },
+  {
+    "id": "ch2-10",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which test type evaluates quality characteristics such as performance efficiency, usability, reliability, and security?",
+    "correctTerms": [
+      "Non-Functional Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Functional Testing",
+        "explanation": "Functional testing verifies what the system does, not how well it performs."
+      },
+      {
+        "term": "Confirmation Testing",
+        "explanation": "Confirmation testing verifies that a specific defect fix works."
+      },
+      {
+        "term": "Component Testing",
+        "explanation": "Component testing is a test level, not a quality-characteristic test type."
+      },
+      {
+        "term": "Equivalence Partitioning",
+        "explanation": "Equivalence partitioning is a black-box test design technique."
+      }
+    ]
+  },
+  {
+    "id": "ch2-11",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which test type derives test cases directly from the internal structure, architecture, or code implementation of the test object?",
+    "correctTerms": [
+      "White-Box Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Black-Box Testing",
+        "explanation": "Black-box testing derives tests from external specifications without viewing code."
+      },
+      {
+        "term": "Acceptance Testing",
+        "explanation": "Acceptance testing validates business readiness from a user perspective."
+      },
+      {
+        "term": "Beta Testing",
+        "explanation": "Beta testing is field testing performed by external customers."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing relies on tester experience rather than code structure."
+      }
+    ]
+  },
+  {
+    "id": "ch2-12",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which test type derives test cases solely from external specifications and requirements without inspecting internal code?",
+    "correctTerms": [
+      "Black-Box Testing"
+    ],
+    "distractors": [
+      {
+        "term": "White-Box Testing",
+        "explanation": "White-box testing uses internal code structure and control flow."
+      },
+      {
+        "term": "Statement Testing",
+        "explanation": "Statement testing is a white-box technique measuring executed lines of code."
+      },
+      {
+        "term": "Branch Testing",
+        "explanation": "Branch testing is a white-box technique measuring decision outcomes."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects source code structure without executing it."
+      }
+    ]
+  },
+  {
+    "id": "ch2-13",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which testing activity is triggered by modifications, platform migration, or retirement of an already deployed operational system?",
+    "correctTerms": [
+      "Maintenance Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Alpha Testing",
+        "explanation": "Alpha testing happens before initial release at the developer site."
+      },
+      {
+        "term": "Shift-Left",
+        "explanation": "Shift-left moves testing earlier into initial development phases."
+      },
+      {
+        "term": "Component Testing",
+        "explanation": "Component testing verifies isolated modules during initial development."
+      },
+      {
+        "term": "Test-Driven Development",
+        "explanation": "TDD is a test-first coding practice used while building new features."
+      }
+    ]
+  },
+  {
+    "id": "ch2-14",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which activity evaluates how a proposed change to an operational system will affect existing functionality and regression scope?",
+    "correctTerms": [
+      "Impact Analysis"
+    ],
+    "distractors": [
+      {
+        "term": "Root Cause Analysis",
+        "explanation": "Root cause analysis investigates why an error occurred in the past."
+      },
+      {
+        "term": "Boundary Value Analysis",
+        "explanation": "Boundary value analysis is a black-box technique for input range edges."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis scans code for defects rather than scoping maintenance changes."
+      },
+      {
+        "term": "Test Estimation",
+        "explanation": "Test estimation predicts effort and duration for planned test work."
+      }
+    ]
+  },
+  {
+    "id": "ch2-15",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which test-first development practice writes failing automated unit tests before writing the minimum code needed to pass them?",
+    "correctTerms": [
+      "Test-Driven Development"
+    ],
+    "distractors": [
+      {
+        "term": "Maintenance Testing",
+        "explanation": "Maintenance testing verifies changes to an already released production system."
+      },
+      {
+        "term": "Exploratory Testing",
+        "explanation": "Exploratory testing is simultaneous manual learning and test execution."
+      },
+      {
+        "term": "Beta Testing",
+        "explanation": "Beta testing involves real end users evaluating a near-final product."
+      },
+      {
+        "term": "Inspection",
+        "explanation": "Inspection is a formal static review of documents."
+      }
+    ]
+  },
+  {
+    "id": "ch2-16",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which two collaborative test-first practices derive tests from acceptance criteria and Given-When-Then behavioral scenarios?",
+    "correctTerms": [
+      "Acceptance Test-Driven Development",
+      "Behavior-Driven Development"
+    ],
+    "distractors": [
+      {
+        "term": "Maintenance Testing",
+        "explanation": "Maintenance testing applies to post-release modifications and migrations."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis evaluates code without executing scenarios."
+      },
+      {
+        "term": "Alpha Testing",
+        "explanation": "Alpha testing is pre-release user testing at the developer site."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing relies on individual tester intuition."
+      }
+    ]
+  },
+  {
+    "id": "ch2-17",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which agile ceremony held at the end of an iteration allows the team to reflect on what went well and improve testing processes?",
+    "correctTerms": [
+      "Retrospective"
+    ],
+    "distractors": [
+      {
+        "term": "Inspection",
+        "explanation": "Inspection is a formal document review with defect metrics."
+      },
+      {
+        "term": "Walkthrough",
+        "explanation": "A walkthrough is an author-led review of a specific work product."
+      },
+      {
+        "term": "Defect Triage",
+        "explanation": "Defect triage prioritizes open defects rather than reviewing team processes."
+      },
+      {
+        "term": "Test Execution",
+        "explanation": "Test execution runs test scripts against software builds."
+      }
+    ]
+  },
+  {
+    "id": "ch2-18",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which development and operations approach promotes team collaboration, automated builds, and continuous delivery pipelines?",
+    "correctTerms": [
+      "DevOps"
+    ],
+    "distractors": [
+      {
+        "term": "Waterfall Model",
+        "explanation": "The waterfall model follows sequential phases without continuous deployment."
+      },
+      {
+        "term": "Manual Inspection",
+        "explanation": "Manual inspection is a static human review of documents."
+      },
+      {
+        "term": "Big-Bang Integration",
+        "explanation": "Big-bang integration combines all modules simultaneously late in development."
+      },
+      {
+        "term": "Ad-Hoc Review",
+        "explanation": "Ad-hoc review is an unstructured peer check of work products."
+      }
+    ]
+  },
+  {
+    "id": "ch2-19",
+    "chapter": 2,
+    "kLevel": "K1",
+    "prompt": "Which two automated pipeline practices integrate code changes frequently and prepare validated builds for rapid deployment?",
+    "correctTerms": [
+      "Continuous Integration",
+      "Continuous Delivery"
+    ],
+    "distractors": [
+      {
+        "term": "Informal Review",
+        "explanation": "Informal review is an unscripted static examination of documents."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing is an experience-based manual test technique."
+      },
+      {
+        "term": "Alpha Testing",
+        "explanation": "Alpha testing is user acceptance testing at the developer site."
+      },
+      {
+        "term": "Walkthrough",
+        "explanation": "A walkthrough is an author-led review meeting."
+      }
+    ]
+  },
+  {
     "id": "ch3-01",
     "chapter": 3,
     "kLevel": "K1",
     "prompt": "Which testing category evaluates work products such as requirements or code without executing the software?",
-    "correctTerms": ["Static Testing"],
+    "correctTerms": [
+      "Static Testing"
+    ],
     "distractors": [
       {
         "term": "Dynamic Testing",
@@ -229,7 +1147,9 @@
     "chapter": 3,
     "kLevel": "K1",
     "prompt": "In a formal review, which role leads the review meeting and ensures effective execution of the review process?",
-    "correctTerms": ["Facilitator"],
+    "correctTerms": [
+      "Facilitator"
+    ],
     "distractors": [
       {
         "term": "Author",
@@ -254,7 +1174,9 @@
     "chapter": 3,
     "kLevel": "K1",
     "prompt": "Which review type is the most formal, follows a defined process with entry and exit criteria, and collects metrics?",
-    "correctTerms": ["Inspection"],
+    "correctTerms": [
+      "Inspection"
+    ],
     "distractors": [
       {
         "term": "Informal Review",
@@ -279,7 +1201,10 @@
     "chapter": 3,
     "kLevel": "K1",
     "prompt": "Which two roles in a formal review create the work product and record anomalies during the review meeting?",
-    "correctTerms": ["Author", "Scribe"],
+    "correctTerms": [
+      "Author",
+      "Scribe"
+    ],
     "distractors": [
       {
         "term": "Facilitator",
@@ -300,11 +1225,285 @@
     ]
   },
   {
+    "id": "ch3-05",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "Which testing category requires executing the software with inputs to observe actual runtime behavior and failures?",
+    "correctTerms": [
+      "Dynamic Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Static Testing",
+        "explanation": "Static testing examines documents or code without executing the software."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects source code structure without running it."
+      },
+      {
+        "term": "Inspection",
+        "explanation": "Inspection is a formal static review of work products."
+      },
+      {
+        "term": "Walkthrough",
+        "explanation": "A walkthrough is a static review led by the document author."
+      }
+    ]
+  },
+  {
+    "id": "ch3-06",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "Which automated static testing approach examines source code or models for coding standard violations and security flaws without execution?",
+    "correctTerms": [
+      "Static Analysis"
+    ],
+    "distractors": [
+      {
+        "term": "Dynamic Testing",
+        "explanation": "Dynamic testing executes compiled code with test inputs."
+      },
+      {
+        "term": "Load Testing",
+        "explanation": "Load testing runs the system under simulated user traffic."
+      },
+      {
+        "term": "Confirmation Testing",
+        "explanation": "Confirmation testing re-executes tests after a defect fix."
+      },
+      {
+        "term": "Beta Testing",
+        "explanation": "Beta testing involves real users running the software."
+      }
+    ]
+  },
+  {
+    "id": "ch3-07",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "Which review type is led by the author of the work product to build shared understanding and gather stakeholder feedback?",
+    "correctTerms": [
+      "Walkthrough"
+    ],
+    "distractors": [
+      {
+        "term": "Inspection",
+        "explanation": "An inspection is led by a trained moderator, never by the author."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis is performed by automated tools rather than a human meeting."
+      },
+      {
+        "term": "Dynamic Testing",
+        "explanation": "Dynamic testing executes software rather than reviewing documents."
+      },
+      {
+        "term": "Smoke Testing",
+        "explanation": "Smoke testing is a quick execution check on a new software build."
+      }
+    ]
+  },
+  {
+    "id": "ch3-08",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "Which review type is led by a trained moderator with technical peers to evaluate technical quality and reach consensus decisions?",
+    "correctTerms": [
+      "Technical Review"
+    ],
+    "distractors": [
+      {
+        "term": "Informal Review",
+        "explanation": "Informal reviews lack a trained moderator and formal consensus structure."
+      },
+      {
+        "term": "Walkthrough",
+        "explanation": "Walkthroughs are led by the author rather than a trained moderator."
+      },
+      {
+        "term": "Regression Testing",
+        "explanation": "Regression testing is dynamic execution after code changes."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing is an experience-based dynamic test technique."
+      }
+    ]
+  },
+  {
+    "id": "ch3-09",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "Which review type lacks a documented formal procedure or metrics and includes practices like buddy checks and pair reviews?",
+    "correctTerms": [
+      "Informal Review"
+    ],
+    "distractors": [
+      {
+        "term": "Inspection",
+        "explanation": "Inspection is the most formal review type with strict entry and exit criteria."
+      },
+      {
+        "term": "Technical Review",
+        "explanation": "Technical reviews follow a structured peer-review process with a moderator."
+      },
+      {
+        "term": "System Testing",
+        "explanation": "System testing is a dynamic test level, not a review type."
+      },
+      {
+        "term": "Audit",
+        "explanation": "Audits are formal independent compliance evaluations."
+      }
+    ]
+  },
+  {
+    "id": "ch3-10",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "In a formal review, which role takes overall responsibility for planning when the review happens, what is reviewed, and who participates?",
+    "correctTerms": [
+      "Review Leader"
+    ],
+    "distractors": [
+      {
+        "term": "Scribe",
+        "explanation": "The scribe documents anomalies and decisions during the meeting."
+      },
+      {
+        "term": "Author",
+        "explanation": "The author creates and repairs the work product being reviewed."
+      },
+      {
+        "term": "Facilitator",
+        "explanation": "The facilitator runs the review meeting itself rather than overall staffing."
+      },
+      {
+        "term": "Reviewer",
+        "explanation": "The reviewer inspects the document to identify potential defects."
+      }
+    ]
+  },
+  {
+    "id": "ch3-11",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "In a formal review, which role represents subject-matter experts who examine the work product to identify anomalies?",
+    "correctTerms": [
+      "Reviewer"
+    ],
+    "distractors": [
+      {
+        "term": "Scribe",
+        "explanation": "The scribe records logged issues and meeting outcomes."
+      },
+      {
+        "term": "Facilitator",
+        "explanation": "The facilitator moderates the discussion and keeps time."
+      },
+      {
+        "term": "Manager",
+        "explanation": "The manager allocates budget and decides what needs review."
+      },
+      {
+        "term": "Author",
+        "explanation": "The author wrote the work product and answers questions about it."
+      }
+    ]
+  },
+  {
+    "id": "ch3-12",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "In a formal review, which role decides what needs to be reviewed and allocates time and resources in the project schedule?",
+    "correctTerms": [
+      "Manager"
+    ],
+    "distractors": [
+      {
+        "term": "Scribe",
+        "explanation": "The scribe logs anomalies during the review meeting."
+      },
+      {
+        "term": "Facilitator",
+        "explanation": "The facilitator mediates the meeting and manages group dynamics."
+      },
+      {
+        "term": "Reviewer",
+        "explanation": "The reviewer analyzes the artifact to detect defects."
+      },
+      {
+        "term": "Author",
+        "explanation": "The author produces and updates the work product."
+      }
+    ]
+  },
+  {
+    "id": "ch3-13",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "Which two formal review activities define scope and exit criteria upfront, and have participants examine the artifact independently?",
+    "correctTerms": [
+      "Review Planning",
+      "Individual Review"
+    ],
+    "distractors": [
+      {
+        "term": "Test Execution",
+        "explanation": "Test execution is a dynamic testing phase, not a review activity."
+      },
+      {
+        "term": "Debugging",
+        "explanation": "Debugging fixes code defects found during dynamic testing."
+      },
+      {
+        "term": "Regression Testing",
+        "explanation": "Regression testing executes tests after software modifications."
+      },
+      {
+        "term": "Test Estimation",
+        "explanation": "Test estimation predicts effort for test activities."
+      }
+    ]
+  },
+  {
+    "id": "ch3-14",
+    "chapter": 3,
+    "kLevel": "K1",
+    "prompt": "Which two formal review activities analyze logged anomalies in a meeting, and apply fixes to close the review with metrics?",
+    "correctTerms": [
+      "Issue Communication and Analysis",
+      "Fixing and Reporting"
+    ],
+    "distractors": [
+      {
+        "term": "Test Analysis",
+        "explanation": "Test analysis identifies test conditions from the test basis."
+      },
+      {
+        "term": "Test Implementation",
+        "explanation": "Test implementation builds test scripts and test data."
+      },
+      {
+        "term": "Dynamic Testing",
+        "explanation": "Dynamic testing executes software rather than resolving review findings."
+      },
+      {
+        "term": "Smoke Testing",
+        "explanation": "Smoke testing performs quick build verification."
+      }
+    ]
+  },
+  {
     "id": "ch4-01",
     "chapter": 4,
     "kLevel": "K1",
     "prompt": "Which black-box technique divides input data into groups expected to be processed in the same way?",
-    "correctTerms": ["Equivalence Partitioning"],
+    "correctTerms": [
+      "Equivalence Partitioning"
+    ],
     "distractors": [
       {
         "term": "Statement Testing",
@@ -329,7 +1528,9 @@
     "chapter": 4,
     "kLevel": "K1",
     "prompt": "Which black-box technique focuses specifically on values at the edges of ordered equivalence partitions?",
-    "correctTerms": ["Boundary Value Analysis"],
+    "correctTerms": [
+      "Boundary Value Analysis"
+    ],
     "distractors": [
       {
         "term": "State Transition Testing",
@@ -354,7 +1555,9 @@
     "chapter": 4,
     "kLevel": "K1",
     "prompt": "Which experience-based technique designs, executes, and evaluates tests simultaneously while learning about the test object?",
-    "correctTerms": ["Exploratory Testing"],
+    "correctTerms": [
+      "Exploratory Testing"
+    ],
     "distractors": [
       {
         "term": "Equivalence Partitioning",
@@ -379,7 +1582,10 @@
     "chapter": 4,
     "kLevel": "K1",
     "prompt": "Which two white-box test techniques measure coverage of executable code lines and control-flow transfers?",
-    "correctTerms": ["Statement Testing", "Branch Testing"],
+    "correctTerms": [
+      "Statement Testing",
+      "Branch Testing"
+    ],
     "distractors": [
       {
         "term": "Error Guessing",
@@ -400,11 +1606,285 @@
     ]
   },
   {
+    "id": "ch4-05",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "Which black-box technique uses a matrix of condition combinations and resulting actions to test complex business logic?",
+    "correctTerms": [
+      "Decision Table Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Boundary Value Analysis",
+        "explanation": "Boundary value analysis targets minimum and maximum values of ordered ranges."
+      },
+      {
+        "term": "Statement Testing",
+        "explanation": "Statement testing is a white-box technique targeting code lines."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing relies on tester intuition rather than formal rule tables."
+      },
+      {
+        "term": "Exploratory Testing",
+        "explanation": "Exploratory testing is unscripted simultaneous test design and execution."
+      }
+    ]
+  },
+  {
+    "id": "ch4-06",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "Which black-box technique models valid and invalid transitions triggered by events depending on a system's current state?",
+    "correctTerms": [
+      "State Transition Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Equivalence Partitioning",
+        "explanation": "Equivalence partitioning groups static input values rather than stateful behavior."
+      },
+      {
+        "term": "Branch Testing",
+        "explanation": "Branch testing measures control-flow paths in source code."
+      },
+      {
+        "term": "Checklist-Based Testing",
+        "explanation": "Checklist-based testing uses experience-based lists rather than state diagrams."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects code without executing state transitions."
+      }
+    ]
+  },
+  {
+    "id": "ch4-07",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "Which experience-based technique anticipates defects using a tester's knowledge of past failures and common developer mistakes?",
+    "correctTerms": [
+      "Error Guessing"
+    ],
+    "distractors": [
+      {
+        "term": "Decision Table Testing",
+        "explanation": "Decision table testing is a systematic black-box specification technique."
+      },
+      {
+        "term": "Statement Testing",
+        "explanation": "Statement testing is a white-box structural technique."
+      },
+      {
+        "term": "Boundary Value Analysis",
+        "explanation": "Boundary value analysis is a black-box technique for range edges."
+      },
+      {
+        "term": "State Transition Testing",
+        "explanation": "State transition testing models states, events, and transitions."
+      }
+    ]
+  },
+  {
+    "id": "ch4-08",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "Which experience-based technique designs and executes tests using a curated list of test conditions or quality reminders?",
+    "correctTerms": [
+      "Checklist-Based Testing"
+    ],
+    "distractors": [
+      {
+        "term": "Equivalence Partitioning",
+        "explanation": "Equivalence partitioning divides input domains into behavioral classes."
+      },
+      {
+        "term": "Branch Testing",
+        "explanation": "Branch testing is a white-box code coverage technique."
+      },
+      {
+        "term": "State Transition Testing",
+        "explanation": "State transition testing derives tests from state diagrams or tables."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis scans code with tools without executing tests."
+      }
+    ]
+  },
+  {
+    "id": "ch4-09",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "Which collaborative technique brings business, developers, and testers together to create shared understanding of user stories?",
+    "correctTerms": [
+      "Collaborative User Story Writing"
+    ],
+    "distractors": [
+      {
+        "term": "Branch Testing",
+        "explanation": "Branch testing is a white-box code coverage technique."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis evaluates code quality using automated tools."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing is an individual tester's intuition-driven technique."
+      },
+      {
+        "term": "Defect Triage",
+        "explanation": "Defect triage prioritizes reported anomalies after execution."
+      }
+    ]
+  },
+  {
+    "id": "ch4-10",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "What are the testable conditions that a user story must satisfy to be accepted by stakeholders and define when it is done?",
+    "correctTerms": [
+      "Acceptance Criteria"
+    ],
+    "distractors": [
+      {
+        "term": "Entry Criteria",
+        "explanation": "Entry criteria define preconditions to start a testing phase."
+      },
+      {
+        "term": "Test Charter",
+        "explanation": "A test charter guides an exploratory testing session."
+      },
+      {
+        "term": "Defect Report",
+        "explanation": "A defect report documents an anomaly found during testing."
+      },
+      {
+        "term": "Branch Coverage",
+        "explanation": "Branch coverage measures executed control-flow transfers in code."
+      }
+    ]
+  },
+  {
+    "id": "ch4-11",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "Which white-box metric calculates the percentage of executable code lines exercised by a test suite?",
+    "correctTerms": [
+      "Statement Coverage"
+    ],
+    "distractors": [
+      {
+        "term": "Branch Coverage",
+        "explanation": "Branch coverage measures decision outcomes and control-flow transfers, not lines."
+      },
+      {
+        "term": "Defect Density",
+        "explanation": "Defect density measures defects per size of a software module."
+      },
+      {
+        "term": "Partition Coverage",
+        "explanation": "Partition coverage is a black-box metric for equivalence partitions."
+      },
+      {
+        "term": "Risk Exposure",
+        "explanation": "Risk exposure combines risk likelihood and business impact."
+      }
+    ]
+  },
+  {
+    "id": "ch4-12",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "Which white-box coverage metric is stronger than statement coverage and measures exercised control-flow transfers?",
+    "correctTerms": [
+      "Branch Coverage"
+    ],
+    "distractors": [
+      {
+        "term": "Statement Coverage",
+        "explanation": "Statement coverage only measures executed lines, which is weaker than branch coverage."
+      },
+      {
+        "term": "Boundary Value Analysis",
+        "explanation": "Boundary value analysis is a black-box technique, not a white-box metric."
+      },
+      {
+        "term": "Checklist-Based Testing",
+        "explanation": "Checklist-based testing is an experience-based technique."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing relies on tester intuition without code coverage metrics."
+      }
+    ]
+  },
+  {
+    "id": "ch4-13",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "In equivalence partitioning, what two categories distinguish input groups that should be accepted versus rejected by the system?",
+    "correctTerms": [
+      "Valid Partition",
+      "Invalid Partition"
+    ],
+    "distractors": [
+      {
+        "term": "Statement Coverage",
+        "explanation": "Statement coverage is a white-box code metric."
+      },
+      {
+        "term": "Entry Criteria",
+        "explanation": "Entry criteria define preconditions to start a test activity."
+      },
+      {
+        "term": "Alpha Testing",
+        "explanation": "Alpha testing is user acceptance testing at the developer site."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects source code without running inputs."
+      }
+    ]
+  },
+  {
+    "id": "ch4-14",
+    "chapter": 4,
+    "kLevel": "K1",
+    "prompt": "Which two variants of boundary value analysis test the boundary plus one neighbor versus the boundary plus both adjacent neighbors?",
+    "correctTerms": [
+      "2-Value BVA",
+      "3-Value BVA"
+    ],
+    "distractors": [
+      {
+        "term": "Statement Testing",
+        "explanation": "Statement testing is a white-box code coverage technique."
+      },
+      {
+        "term": "Exploratory Testing",
+        "explanation": "Exploratory testing is unscripted simultaneous test design and execution."
+      },
+      {
+        "term": "Inspection",
+        "explanation": "Inspection is a formal static review process."
+      },
+      {
+        "term": "Maintenance Testing",
+        "explanation": "Maintenance testing verifies changes to an operational system."
+      }
+    ]
+  },
+  {
     "id": "ch5-01",
     "chapter": 5,
     "kLevel": "K1",
     "prompt": "What defines the set of preconditions that must be met before a testing activity can begin?",
-    "correctTerms": ["Entry Criteria"],
+    "correctTerms": [
+      "Entry Criteria"
+    ],
     "distractors": [
       {
         "term": "Exit Criteria",
@@ -429,7 +1909,9 @@
     "chapter": 5,
     "kLevel": "K1",
     "prompt": "Which risk type relates directly to the quality characteristics of the software work product itself?",
-    "correctTerms": ["Product Risk"],
+    "correctTerms": [
+      "Product Risk"
+    ],
     "distractors": [
       {
         "term": "Project Risk",
@@ -454,7 +1936,9 @@
     "chapter": 5,
     "kLevel": "K1",
     "prompt": "Which visual model suggests having many low-level unit tests at the base and fewer high-level UI tests at the top?",
-    "correctTerms": ["Test Pyramid"],
+    "correctTerms": [
+      "Test Pyramid"
+    ],
     "distractors": [
       {
         "term": "Testing Quadrants",
@@ -479,7 +1963,10 @@
     "chapter": 5,
     "kLevel": "K1",
     "prompt": "Which two activities involve tracking actual test progress against the plan and taking corrective action when needed?",
-    "correctTerms": ["Test Monitoring", "Test Control"],
+    "correctTerms": [
+      "Test Monitoring",
+      "Test Control"
+    ],
     "distractors": [
       {
         "term": "Test Analysis",
@@ -500,11 +1987,421 @@
     ]
   },
   {
+    "id": "ch5-05",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "What defines the set of conditions that must be achieved to declare a test level or testing activity complete?",
+    "correctTerms": [
+      "Exit Criteria"
+    ],
+    "distractors": [
+      {
+        "term": "Entry Criteria",
+        "explanation": "Entry criteria specify preconditions needed to start testing, not finish it."
+      },
+      {
+        "term": "Test Basis",
+        "explanation": "The test basis is the documentation from which test conditions are derived."
+      },
+      {
+        "term": "Test Charter",
+        "explanation": "A test charter guides a time-boxed exploratory session."
+      },
+      {
+        "term": "Incident Report",
+        "explanation": "An incident report documents an unexpected event during execution."
+      }
+    ]
+  },
+  {
+    "id": "ch5-06",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which risk type involves management, schedule delays, budget cuts, skill shortages, or third-party vendor issues?",
+    "correctTerms": [
+      "Project Risk"
+    ],
+    "distractors": [
+      {
+        "term": "Product Risk",
+        "explanation": "Product risk concerns functional or non-functional quality flaws in the software."
+      },
+      {
+        "term": "Branch Coverage",
+        "explanation": "Branch coverage is a white-box code metric, not a risk category."
+      },
+      {
+        "term": "Test Oracle",
+        "explanation": "A test oracle provides expected results for test comparison."
+      },
+      {
+        "term": "Test Charter",
+        "explanation": "A test charter defines exploratory testing goals."
+      }
+    ]
+  },
+  {
+    "id": "ch5-07",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which risk metric is determined by combining the likelihood of an adverse event occurring and its potential impact?",
+    "correctTerms": [
+      "Risk Level"
+    ],
+    "distractors": [
+      {
+        "term": "Defect Density",
+        "explanation": "Defect density measures defects per module size."
+      },
+      {
+        "term": "Statement Coverage",
+        "explanation": "Statement coverage measures executed code statements."
+      },
+      {
+        "term": "Entry Criteria",
+        "explanation": "Entry criteria define preconditions to start testing."
+      },
+      {
+        "term": "Exit Criteria",
+        "explanation": "Exit criteria define conditions to complete testing."
+      }
+    ]
+  },
+  {
+    "id": "ch5-08",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which two risk analysis activities discover potential future problems and evaluate their likelihood and impact?",
+    "correctTerms": [
+      "Risk Identification",
+      "Risk Assessment"
+    ],
+    "distractors": [
+      {
+        "term": "Test Execution",
+        "explanation": "Test execution runs test cases against the software."
+      },
+      {
+        "term": "Debugging",
+        "explanation": "Debugging fixes defects in source code."
+      },
+      {
+        "term": "Configuration Management",
+        "explanation": "Configuration management controls versions of project artifacts."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects code without executing it."
+      }
+    ]
+  },
+  {
+    "id": "ch5-09",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which risk control activity applies actions such as prioritized testing or early reviews to reduce risk likelihood or impact?",
+    "correctTerms": [
+      "Risk Mitigation"
+    ],
+    "distractors": [
+      {
+        "term": "Risk Identification",
+        "explanation": "Risk identification discovers risks rather than applying countermeasures."
+      },
+      {
+        "term": "Test Execution",
+        "explanation": "Test execution runs test scripts and logs outcomes."
+      },
+      {
+        "term": "Defect Triage",
+        "explanation": "Defect triage prioritizes already discovered defects."
+      },
+      {
+        "term": "Test Estimation",
+        "explanation": "Test estimation forecasts effort required for testing."
+      }
+    ]
+  },
+  {
+    "id": "ch5-10",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which agile model groups test types across four areas: business-facing vs technology-facing and supporting team vs critiquing product?",
+    "correctTerms": [
+      "Testing Quadrants"
+    ],
+    "distractors": [
+      {
+        "term": "Test Pyramid",
+        "explanation": "The test pyramid shows test volume across unit, service, and UI layers."
+      },
+      {
+        "term": "V-Model",
+        "explanation": "The V-Model aligns sequential development stages with test levels."
+      },
+      {
+        "term": "Decision Table",
+        "explanation": "A decision table maps input conditions to expected actions."
+      },
+      {
+        "term": "State Diagram",
+        "explanation": "A state diagram models system states and transitions."
+      }
+    ]
+  },
+  {
+    "id": "ch5-11",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which document describes the objectives, scope, approach, resources, and schedule of intended test activities?",
+    "correctTerms": [
+      "Test Plan"
+    ],
+    "distractors": [
+      {
+        "term": "Defect Report",
+        "explanation": "A defect report documents an individual software anomaly."
+      },
+      {
+        "term": "Test Completion Report",
+        "explanation": "A test completion report summarizes outcomes after testing ends."
+      },
+      {
+        "term": "Test Charter",
+        "explanation": "A test charter guides a single exploratory testing session."
+      },
+      {
+        "term": "Test Oracle",
+        "explanation": "A test oracle provides expected test outcomes."
+      }
+    ]
+  },
+  {
+    "id": "ch5-12",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which periodic report communicates ongoing test status, executed tests, defects found, and blockers during test execution?",
+    "correctTerms": [
+      "Test Progress Report"
+    ],
+    "distractors": [
+      {
+        "term": "Test Completion Report",
+        "explanation": "A test completion report is produced only after testing concludes."
+      },
+      {
+        "term": "Test Plan",
+        "explanation": "A test plan defines upfront strategy and schedule before execution."
+      },
+      {
+        "term": "Test Charter",
+        "explanation": "A test charter specifies exploratory session goals."
+      },
+      {
+        "term": "Test Basis",
+        "explanation": "The test basis consists of requirements and design documents."
+      }
+    ]
+  },
+  {
+    "id": "ch5-13",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which final summary document is prepared when exit criteria are met to evaluate test results and lessons learned at project closure?",
+    "correctTerms": [
+      "Test Completion Report"
+    ],
+    "distractors": [
+      {
+        "term": "Test Progress Report",
+        "explanation": "A test progress report provides interim status updates during execution."
+      },
+      {
+        "term": "Test Plan",
+        "explanation": "A test plan outlines initial objectives and resources prior to testing."
+      },
+      {
+        "term": "Test Charter",
+        "explanation": "A test charter guides an exploratory testing session."
+      },
+      {
+        "term": "Defect Report",
+        "explanation": "A defect report documents a specific bug found during testing."
+      }
+    ]
+  },
+  {
+    "id": "ch5-14",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which discipline establishes and maintains the integrity, traceability, and version control of testware and software builds?",
+    "correctTerms": [
+      "Configuration Management"
+    ],
+    "distractors": [
+      {
+        "term": "Defect Management",
+        "explanation": "Defect management tracks anomalies from discovery through closure."
+      },
+      {
+        "term": "Risk Mitigation",
+        "explanation": "Risk mitigation reduces likelihood or impact of identified risks."
+      },
+      {
+        "term": "Exploratory Testing",
+        "explanation": "Exploratory testing is simultaneous test design and execution."
+      },
+      {
+        "term": "Test Estimation",
+        "explanation": "Test estimation predicts test effort and schedule."
+      }
+    ]
+  },
+  {
+    "id": "ch5-15",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which document records an observed anomaly along with reproduction steps, environment details, severity, and priority?",
+    "correctTerms": [
+      "Defect Report"
+    ],
+    "distractors": [
+      {
+        "term": "Test Plan",
+        "explanation": "A test plan defines overall test scope, schedule, and resources."
+      },
+      {
+        "term": "Test Charter",
+        "explanation": "A test charter guides a time-boxed exploratory session."
+      },
+      {
+        "term": "Entry Criteria",
+        "explanation": "Entry criteria specify preconditions to begin testing."
+      },
+      {
+        "term": "Test Oracle",
+        "explanation": "A test oracle determines expected test behavior."
+      }
+    ]
+  },
+  {
+    "id": "ch5-16",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which two test estimation techniques use consensus-based team cards versus optimistic, most likely, and pessimistic formulas?",
+    "correctTerms": [
+      "Planning Poker",
+      "Three-Point Estimation"
+    ],
+    "distractors": [
+      {
+        "term": "Boundary Value Analysis",
+        "explanation": "Boundary value analysis is a black-box test design technique."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects code without executing it."
+      },
+      {
+        "term": "Confirmation Testing",
+        "explanation": "Confirmation testing re-tests fixed defects."
+      },
+      {
+        "term": "Branch Testing",
+        "explanation": "Branch testing measures white-box code coverage."
+      }
+    ]
+  },
+  {
+    "id": "ch5-17",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which measurements quantify test progress, product quality, defect trends, and coverage to support objective decisions?",
+    "correctTerms": [
+      "Testing Metrics"
+    ],
+    "distractors": [
+      {
+        "term": "Test Charter",
+        "explanation": "A test charter defines exploratory session goals."
+      },
+      {
+        "term": "Entry Criteria",
+        "explanation": "Entry criteria specify preconditions to start a test activity."
+      },
+      {
+        "term": "Error Guessing",
+        "explanation": "Error guessing relies on tester intuition rather than metrics."
+      },
+      {
+        "term": "Static Analysis",
+        "explanation": "Static analysis inspects source code without running tests."
+      }
+    ]
+  },
+  {
+    "id": "ch5-18",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which structured process logs, classifies, prioritizes, tracks, and verifies the resolution of reported software anomalies?",
+    "correctTerms": [
+      "Defect Management"
+    ],
+    "distractors": [
+      {
+        "term": "Configuration Management",
+        "explanation": "Configuration management controls versions and baselines of artifacts."
+      },
+      {
+        "term": "Risk Identification",
+        "explanation": "Risk identification discovers potential future negative events."
+      },
+      {
+        "term": "Test Estimation",
+        "explanation": "Test estimation predicts effort and duration for testing."
+      },
+      {
+        "term": "Exploratory Testing",
+        "explanation": "Exploratory testing is simultaneous manual test design and execution."
+      }
+    ]
+  },
+  {
+    "id": "ch5-19",
+    "chapter": 5,
+    "kLevel": "K1",
+    "prompt": "Which two primary roles in testing distinguish overall test planning and control from hands-on test design and execution?",
+    "correctTerms": [
+      "Test Management Role",
+      "Testing Role"
+    ],
+    "distractors": [
+      {
+        "term": "Facilitator",
+        "explanation": "The facilitator moderates formal review meetings."
+      },
+      {
+        "term": "Scribe",
+        "explanation": "The scribe logs anomalies during formal review meetings."
+      },
+      {
+        "term": "Product Owner",
+        "explanation": "The product owner manages backlog priorities."
+      },
+      {
+        "term": "Scrum Master",
+        "explanation": "The Scrum Master coaches the team on Scrum practices."
+      }
+    ]
+  },
+  {
     "id": "ch6-01",
     "chapter": 6,
     "kLevel": "K1",
     "prompt": "Which category of test tools supports defect tracking, requirements management, and test case organization?",
-    "correctTerms": ["Test Management Tools"],
+    "correctTerms": [
+      "Test Management Tools"
+    ],
     "distractors": [
       {
         "term": "Static Testing Tools",
@@ -529,7 +2426,9 @@
     "chapter": 6,
     "kLevel": "K1",
     "prompt": "Which key benefit of test automation reduces human mistakes during repetitive regression runs?",
-    "correctTerms": ["Greater Consistency and Repeatability"],
+    "correctTerms": [
+      "Greater Consistency and Repeatability"
+    ],
     "distractors": [
       {
         "term": "Eliminating Manual Testing",
@@ -554,7 +2453,9 @@
     "chapter": 6,
     "kLevel": "K1",
     "prompt": "What is a common risk of test automation when teams expect tools to solve process problems automatically?",
-    "correctTerms": ["Unrealistic Expectations"],
+    "correctTerms": [
+      "Unrealistic Expectations"
+    ],
     "distractors": [
       {
         "term": "Faster Regression Feedback",
@@ -579,7 +2480,9 @@
     "chapter": 6,
     "kLevel": "K1",
     "prompt": "Which category of tools supports running automated test scripts and comparing actual outcomes with expected results?",
-    "correctTerms": ["Test Execution Tools"],
+    "correctTerms": [
+      "Test Execution Tools"
+    ],
     "distractors": [
       {
         "term": "Static Analysis Tools",
@@ -596,6 +2499,223 @@
       {
         "term": "Test Design Tools",
         "explanation": "Test design tools help generate test cases or test data rather than executing them."
+      }
+    ]
+  },
+  {
+    "id": "ch6-05",
+    "chapter": 6,
+    "kLevel": "K1",
+    "prompt": "Which category of tools inspects source code for syntax violations, high complexity, and security vulnerabilities without execution?",
+    "correctTerms": [
+      "Static Analysis Tools"
+    ],
+    "distractors": [
+      {
+        "term": "Test Execution Tools",
+        "explanation": "Test execution tools run automated tests against an executing application."
+      },
+      {
+        "term": "Performance Testing Tools",
+        "explanation": "Performance testing tools simulate concurrent users on a running system."
+      },
+      {
+        "term": "Test Data Preparation Tools",
+        "explanation": "Test data preparation tools generate or anonymize datasets."
+      },
+      {
+        "term": "Defect Management Tools",
+        "explanation": "Defect management tools track bug workflows rather than analyzing code."
+      }
+    ]
+  },
+  {
+    "id": "ch6-06",
+    "chapter": 6,
+    "kLevel": "K1",
+    "prompt": "Which category of tools simulates high user loads and measures system response times, throughput, and resource usage?",
+    "correctTerms": [
+      "Performance Testing Tools"
+    ],
+    "distractors": [
+      {
+        "term": "Static Analysis Tools",
+        "explanation": "Static analysis tools check source code without executing the system."
+      },
+      {
+        "term": "Test Management Tools",
+        "explanation": "Test management tools organize test plans, requirements, and schedules."
+      },
+      {
+        "term": "Configuration Management Tools",
+        "explanation": "Configuration management tools control software versions and baselines."
+      },
+      {
+        "term": "Review Tools",
+        "explanation": "Review tools support collaborative static inspections of work products."
+      }
+    ]
+  },
+  {
+    "id": "ch6-07",
+    "chapter": 6,
+    "kLevel": "K1",
+    "prompt": "Which category of tools generates, extracts, or anonymizes realistic datasets needed to populate test environments?",
+    "correctTerms": [
+      "Test Data Preparation Tools"
+    ],
+    "distractors": [
+      {
+        "term": "Coverage Tools",
+        "explanation": "Coverage tools measure how much code is exercised during test execution."
+      },
+      {
+        "term": "Static Analysis Tools",
+        "explanation": "Static analysis tools evaluate source code quality without execution."
+      },
+      {
+        "term": "Performance Testing Tools",
+        "explanation": "Performance testing tools measure system speed under load."
+      },
+      {
+        "term": "Incident Management Tools",
+        "explanation": "Incident management tools track anomalies and defects."
+      }
+    ]
+  },
+  {
+    "id": "ch6-08",
+    "chapter": 6,
+    "kLevel": "K1",
+    "prompt": "Which category of tools measures the percentage of structural elements such as statements or branches exercised during test runs?",
+    "correctTerms": [
+      "Coverage Tools"
+    ],
+    "distractors": [
+      {
+        "term": "Test Data Preparation Tools",
+        "explanation": "Test data preparation tools generate or mask data rather than measuring code paths."
+      },
+      {
+        "term": "Test Management Tools",
+        "explanation": "Test management tools track test plans and execution status."
+      },
+      {
+        "term": "Defect Management Tools",
+        "explanation": "Defect management tools log and route software anomalies."
+      },
+      {
+        "term": "Performance Testing Tools",
+        "explanation": "Performance testing tools measure latency and scalability under load."
+      }
+    ]
+  },
+  {
+    "id": "ch6-09",
+    "chapter": 6,
+    "kLevel": "K1",
+    "prompt": "Which category of tools automatically builds software and triggers automated regression suites whenever developers commit code?",
+    "correctTerms": [
+      "Continuous Integration Tools"
+    ],
+    "distractors": [
+      {
+        "term": "Static Analysis Tools",
+        "explanation": "Static analysis tools inspect code rather than orchestrating build pipelines."
+      },
+      {
+        "term": "Test Data Preparation Tools",
+        "explanation": "Test data preparation tools create or anonymize test datasets."
+      },
+      {
+        "term": "Review Tools",
+        "explanation": "Review tools facilitate human document and code inspections."
+      },
+      {
+        "term": "Defect Management Tools",
+        "explanation": "Defect management tools track bug reports and resolutions."
+      }
+    ]
+  },
+  {
+    "id": "ch6-10",
+    "chapter": 6,
+    "kLevel": "K1",
+    "prompt": "Which two benefits of test automation accelerate CI/CD pipelines and free testers from tedious manual regression checks?",
+    "correctTerms": [
+      "Faster Feedback",
+      "Reduced Repetitive Work"
+    ],
+    "distractors": [
+      {
+        "term": "Unrealistic Expectations",
+        "explanation": "Unrealistic expectations represent a common automation adoption risk."
+      },
+      {
+        "term": "High Maintenance Effort",
+        "explanation": "High maintenance effort is a potential cost and risk of test automation."
+      },
+      {
+        "term": "False Sense of Security",
+        "explanation": "A false sense of security is a risk when automated checks miss critical flaws."
+      },
+      {
+        "term": "Vendor Lock-In",
+        "explanation": "Vendor lock-in is a commercial risk of proprietary test tools."
+      }
+    ]
+  },
+  {
+    "id": "ch6-11",
+    "chapter": 6,
+    "kLevel": "K1",
+    "prompt": "Which test automation risk occurs when frequent UI or API changes require costly ongoing updates to fragile test scripts?",
+    "correctTerms": [
+      "High Maintenance Effort"
+    ],
+    "distractors": [
+      {
+        "term": "Faster Feedback",
+        "explanation": "Faster feedback is a positive benefit of test automation."
+      },
+      {
+        "term": "Objective Assessment",
+        "explanation": "Objective measurement of coverage and results is a tool benefit."
+      },
+      {
+        "term": "Greater Consistency",
+        "explanation": "Greater consistency is a primary advantage of automated execution."
+      },
+      {
+        "term": "Reduced Repetitive Work",
+        "explanation": "Reduced repetitive work is a benefit that frees testers for exploratory work."
+      }
+    ]
+  },
+  {
+    "id": "ch6-12",
+    "chapter": 6,
+    "kLevel": "K1",
+    "prompt": "Which test automation risk happens when green automated test suites lead teams to overlook unautomated critical defects?",
+    "correctTerms": [
+      "False Sense of Security"
+    ],
+    "distractors": [
+      {
+        "term": "Faster Feedback",
+        "explanation": "Faster feedback is a positive outcome of automated pipelines."
+      },
+      {
+        "term": "Greater Repeatability",
+        "explanation": "Greater repeatability is a reliability benefit of automated tests."
+      },
+      {
+        "term": "Objective Measurement",
+        "explanation": "Objective measurement is a benefit provided by test reporting tools."
+      },
+      {
+        "term": "Reduced Manual Effort",
+        "explanation": "Reduced manual effort is a positive benefit of automation."
       }
     ]
   }
