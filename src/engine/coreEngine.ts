@@ -31,6 +31,7 @@ import {
   PLAYER_SPEED,
   PLAYER_WIDTH,
   QUESTIONS_PER_LEVEL,
+  SECONDS_PER_100_POINTS,
 } from '../domain/constants';
 import type {
   BonusShip,
@@ -307,10 +308,13 @@ export function updateEngine(
       bonusShip = null;
       player.lives = Math.min(MAX_LIVES, player.lives + 1);
       score += BONUS_SHIP_POINTS;
+      const timeBonus = (BONUS_SHIP_POINTS / 100) * SECONDS_PER_100_POINTS;
+      levelTimer = Math.min(MAX_LEVEL_TIME, levelTimer + timeBonus);
       events.push({
         type: 'EXTRA_LIFE_GAINED',
         lives: player.lives,
         points: BONUS_SHIP_POINTS,
+        timeBonus,
       });
     }
   }
@@ -326,15 +330,26 @@ export function updateEngine(
         if (enemy.isCorrect) {
           correctHits += 1;
           const pointsAwarded = BASE_HIT_POINTS * combo;
+          const timeBonus = (pointsAwarded / 100) * SECONDS_PER_100_POINTS;
           score += pointsAwarded;
           waveScore += pointsAwarded;
+          levelTimer = Math.min(MAX_LEVEL_TIME, levelTimer + timeBonus);
           combo = Math.min(MAX_COMBO, combo + 1);
 
-          events.push({
-            type: 'HIT_CORRECT',
-            enemyId: enemy.id,
-            term: enemy.term,
-          });
+          events.push(
+            state.currentQuestion !== null
+              ? {
+                  type: 'HIT_CORRECT',
+                  enemyId: enemy.id,
+                  term: enemy.term,
+                  timeBonus,
+                }
+              : {
+                  type: 'HIT_CORRECT',
+                  enemyId: enemy.id,
+                  term: enemy.term,
+                }
+          );
 
           if (state.currentQuestion !== null) {
             const hasRemainingCorrect = enemies.some(

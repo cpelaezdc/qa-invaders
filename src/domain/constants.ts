@@ -33,11 +33,12 @@ export const QUESTIONS_PER_LEVEL = 5;
 export const LEVEL_SPEED_INCREMENT = 0.2;
 export const ENEMY_SPRITE_VARIANTS = 4;
 
-export const LEVEL_BASE_TIME = 60;
+export const LEVEL_BASE_TIME = 90;
 export const LEVEL_TIME_DECREMENT = 2;
-export const MIN_LEVEL_TIME = 40;
-export const MAX_LEVEL_TIME = 90;
+export const MIN_LEVEL_TIME = 50;
+export const MAX_LEVEL_TIME = 120;
 export const COMBO_TIME_BONUS = 2;
+export const SECONDS_PER_100_POINTS = 1.0;
 
 export const BONUS_SHIP_WIDTH = 32;
 export const BONUS_SHIP_HEIGHT = 20;
