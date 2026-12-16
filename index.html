@@ -1,50 +1,60 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QA-INVADERS — ISTQB CTFL v4.0 K1 Arcade</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        background-color: #000000;
-        color: #39FF14;
-        font-family: "Courier New", Courier, monospace;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-      }
-      #app {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-      }
-      #game-canvas {
-        display: block;
-        width: 800px;
-        height: 600px;
-        max-width: 100vw;
-        max-height: 100vh;
-        background-color: #000000;
-        border: 3px solid #39FF14;
-        box-shadow: 0 0 24px rgba(57, 255, 20, 0.35);
-        image-rendering: pixelated;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="app">
-      <canvas id="game-canvas" width="800" height="600"></canvas>
-    </div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA-INVADERS — ISTQB CTFL v4.0 K1 Arcade Trainer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      color: #39ff14;
+      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 2px solid #39ff14;
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.35);
+    }
+
+    .repo-link {
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #39ff14;
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.15s ease;
+    }
+
+    .repo-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="game-canvas" width="800" height="600"></canvas>
+  <a class="repo-link" href="https://github.com/cpelaezdc/qa-invaders" target="_blank" rel="noopener noreferrer">
+    [ VIEW SOURCE &amp; DOWNLOAD REPOSITORY ON GITHUB ]
+  </a>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
 </html>

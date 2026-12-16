@@ -2,13 +2,16 @@
 
 An 80s-style 2D retro arcade shooter built with **TypeScript**, **HTML5 `<canvas>`**, and **Web Audio API** to gamify the active memorization of **ISTQB Certified Tester Foundation Level (CTFL v4.0)** cognitive level **K1** concepts.
 
+- **Live Playable Demo:** https://cpelaezdc.github.io/qa-invaders/
+- **Source Repository:** https://github.com/cpelaezdc/qa-invaders
+
 Developed using **Spec-Driven Development (SDD)** and **Test-Driven AI (TDA)** with **51 deterministic unit tests in Vitest**.
 
 ---
 
 ## Key Features
 
-- **Action-Driven ISTQB CTFL v4.0 Study Loop:** Non-sequential randomized K1 definitions across all 6 syllabus chapters (`CH 1`–`CH 6`), requiring players to identify and shoot the matching English ISTQB terms while avoiding distractors.
+- **Comprehensive ISTQB CTFL v4.0 K1 Bank (100 Items):** Non-sequential randomized K1 definitions and concept contrasts covering all 6 syllabus chapters (`CH 1`–`CH 6`), requiring players to identify and shoot the matching English ISTQB terms while avoiding distractors.
 - **Tactical 4-Directional Arcade Combat:** Move and aim in 4 directions (`UP`, `DOWN`, `LEFT`, `RIGHT`) with a wide-hitbox white laser beam that rewards spatial positioning and punishes reckless shots.
 - **Dynamic Risk & Reward Pacing:**
   - 5 questions per level with progressive enemy patrol speeds and rotating procedural pixel-art ship designs across levels.
@@ -29,8 +32,9 @@ The codebase enforces strict separation between deterministic simulation logic a
 
 ```text
 qa-invaders/
-├── RULES.md                         # Engineering governance (SDD, TDA, IP compliance)
-├── specs/                           # Approved functional & acceptance specifications
+├── .github/workflows/deploy-pages.yml # Automated CI quality gates & GitHub Pages deploy
+├── RULES.md                           # Engineering governance (SDD, TDA, IP compliance)
+├── specs/                             # Approved functional & acceptance specifications
 │   ├── SPEC_01_CORE_ENGINE.md
 │   ├── SPEC_02_ISTQB_WAVE_SYSTEM.md
 │   ├── SPEC_03_LEVELS_AND_TIMER.md
@@ -38,13 +42,13 @@ qa-invaders/
 │   ├── SPEC_04_ARCADE_RENDERER.md
 │   └── SPEC_05_MENU_AND_RECORDS.md
 ├── src/
-│   ├── domain/                      # Pure types, interfaces, and constants
-│   ├── engine/                      # DOM-free deterministic simulation engine
-│   ├── data/                        # Validated ISTQB CTFL v4.0 K1 JSON question bank
-│   ├── renderer/                    # HTML5 Canvas 2D renderer, pixel matrices & Web Audio API
-│   ├── storage/                     # Headless-safe localStorage persistence (Top 20 & stats)
-│   └── main.ts                      # Application loop and screen-aware input routing
-└── tests/                           # 7 Vitest suites (51 passing unit & integration tests)
+│   ├── domain/                        # Pure types, interfaces, and constants
+│   ├── engine/                        # DOM-free deterministic simulation engine
+│   ├── data/                          # 100-item ISTQB CTFL v4.0 K1 JSON question bank
+│   ├── renderer/                      # HTML5 Canvas 2D renderer, pixel matrices & Web Audio API
+│   ├── storage/                       # Headless-safe localStorage persistence (Top 20 & stats)
+│   └── main.ts                        # Application loop and screen-aware input routing
+└── tests/                             # 7 Vitest suites (51 passing unit & integration tests)
 ```
 
 ### Agentic Workflow & Quality Governance
@@ -93,4 +97,4 @@ npm run build       # Production bundle build
 
 ## Author
 
-**Carlos Mauricio** — Software Quality Assurance & Test Automation Specialist
+**Carlos Pelaez** — Software Quality Assurance & Test Automation Specialist
