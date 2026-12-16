@@ -3,9 +3,11 @@ import {
   ARENA_WIDTH,
   QUESTIONS_PER_LEVEL,
 } from '../domain/constants';
-import type { EnemyShip, GameState } from '../domain/types';
+import type { EnemyShip, GameState, IstqbChapter } from '../domain/types';
+import type { HighScoreEntry, PlayerStats } from '../storage/recordsStorage';
 import {
   BONUS_SHIP_SPRITE,
+  ENEMY_SPRITE_MATRICES,
   PLAYER_SPRITES,
   drawPixelMatrix,
   getEnemySprite,
@@ -17,7 +19,23 @@ export interface RenderOptions {
   shakeTimer: number;
   elapsedTime: number;
   isMuted: boolean;
+  qualifiesForHighScore?: boolean;
 }
+
+const CHAPTER_LABELS: Readonly<Record<IstqbChapter, string>> = {
+  1: 'CH 1: FUNDAMENTALS',
+  2: 'CH 2: SDLC TESTING',
+  3: 'CH 3: STATIC TESTING',
+  4: 'CH 4: TEST ANALYSIS',
+  5: 'CH 5: TEST MGMT',
+  6: 'CH 6: TEST TOOLS',
+};
+
+const MENU_LABELS: readonly string[] = [
+  'START MISSION',
+  'TOP 20 RECORDS',
+  'STUDY STATISTICS',
+];
 
 const STARFIELD: ReadonlyArray<{ x: number; y: number; size: number }> = [
   { x: 48, y: 112, size: 1 },
@@ -113,8 +131,324 @@ export class CanvasRenderer {
     this.drawBottomBar(state);
 
     if (state.status === 'GAME_OVER') {
-      this.drawGameOverOverlay(state);
+      this.drawGameOverOverlay(state, options.qualifiesForHighScore ?? false);
     }
+
+    ctx.restore();
+  }
+
+  public renderMainMenu(
+    selectedIndex: number,
+    elapsedTime: number,
+    isMuted: boolean
+  ): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+
+    ctx.fillStyle = ARCADE_THEME.background;
+    ctx.fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
+    this.drawStarfield();
+
+    // Decorative neon enemy parade
+    for (let i = 0; i < ENEMY_SPRITE_MATRICES.length; i += 1) {
+      const spriteX = 246 + i * 86;
+      const bobY = 92 + Math.round(Math.sin(elapsedTime * 3 + i) * 4);
+      drawPixelMatrix(
+        ctx,
+        ENEMY_SPRITE_MATRICES[i],
+        spriteX,
+        bobY,
+        44,
+        34,
+        ARCADE_THEME.enemyVariantColors[i]
+      );
+    }
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Title
+    ctx.save();
+    ctx.shadowColor = ARCADE_THEME.primary;
+    ctx.shadowBlur = 16;
+    ctx.font = `bold 54px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.primary;
+    ctx.fillText('QA-INVADERS', ARENA_WIDTH / 2, 184);
+    ctx.restore();
+
+    ctx.font = `bold 15px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.cyan;
+    ctx.fillText('ISTQB CTFL v4.0 K1 ARCADE TRAINER', ARENA_WIDTH / 2, 224);
+
+    // Selectable menu items
+    const startY = 304;
+    const rowGap = 54;
+    const blinkVisible = Math.floor(elapsedTime * 4) % 2 === 0;
+
+    MENU_LABELS.forEach((label, index) => {
+      const y = startY + index * rowGap;
+      const isSelected = index === selectedIndex;
+
+      if (isSelected) {
+        ctx.fillStyle = 'rgba(57, 255, 20, 0.12)';
+        ctx.fillRect(230, y - 20, 340, 40);
+        ctx.strokeStyle = ARCADE_THEME.primary;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(230, y - 20, 340, 40);
+      }
+
+      ctx.font = `bold 20px ${ARCADE_THEME.fontFamily}`;
+      ctx.fillStyle = isSelected ? ARCADE_THEME.primary : ARCADE_THEME.mutedText;
+      const prefix = isSelected && blinkVisible ? '> ' : '  ';
+      const suffix = isSelected && blinkVisible ? ' <' : '  ';
+      ctx.fillText(`${prefix}[ ${label} ]${suffix}`, ARENA_WIDTH / 2, y);
+    });
+
+    // Bottom instructions
+    ctx.font = `bold 12px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.amber;
+    ctx.fillText(
+      `UP/DOWN: SELECT   |   ENTER: CONFIRM   |   M: SFX ${isMuted ? 'OFF' : 'ON'}`,
+      ARENA_WIDTH / 2,
+      528
+    );
+
+    ctx.fillStyle = ARCADE_THEME.mutedText;
+    ctx.fillText(
+      'SHOOT THE CORRECT ISTQB TERMS  •  AVOID DISTRACTORS  •  HIT 1-UP FOR EXTRA LIFE',
+      ARENA_WIDTH / 2,
+      556
+    );
+
+    ctx.restore();
+  }
+
+  public renderRecordsScreen(records: readonly HighScoreEntry[]): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+
+    ctx.fillStyle = ARCADE_THEME.background;
+    ctx.fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
+    this.drawStarfield();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.font = `bold 28px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.amber;
+    ctx.fillText('TOP 20 HALL OF FAME', ARENA_WIDTH / 2, 36);
+
+    // Table header
+    const headerY = 72;
+    ctx.fillStyle = 'rgba(57, 255, 20, 0.12)';
+    ctx.fillRect(50, headerY - 12, 700, 24);
+
+    ctx.font = `bold 13px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.primary;
+    ctx.textAlign = 'left';
+    ctx.fillText('RANK', 70, headerY);
+    ctx.fillText('PILOT NAME', 175, headerY);
+    ctx.textAlign = 'right';
+    ctx.fillText('SCORE', 530, headerY);
+    ctx.fillText('DATE', 725, headerY);
+
+    if (records.length === 0) {
+      ctx.textAlign = 'center';
+      ctx.font = `bold 16px ${ARCADE_THEME.fontFamily}`;
+      ctx.fillStyle = ARCADE_THEME.mutedText;
+      ctx.fillText('NO RECORDS YET — COMPLETE A MISSION TO CLAIM #01!', ARENA_WIDTH / 2, 290);
+    } else {
+      const startY = 100;
+      const rowHeight = 22;
+
+      records.slice(0, 20).forEach((entry, index) => {
+        const y = startY + index * rowHeight;
+        const isTopThree = index < 3;
+        ctx.font = `bold 13px ${ARCADE_THEME.fontFamily}`;
+        ctx.fillStyle = isTopThree ? ARCADE_THEME.cyan : ARCADE_THEME.labelText;
+
+        ctx.textAlign = 'left';
+        ctx.fillText(`#${String(index + 1).padStart(2, '0')}`, 70, y);
+        ctx.fillText(entry.name, 175, y);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = isTopThree ? ARCADE_THEME.amber : ARCADE_THEME.primary;
+        ctx.fillText(String(entry.score).padStart(6, '0'), 530, y);
+
+        ctx.fillStyle = ARCADE_THEME.mutedText;
+        ctx.fillText(entry.date, 725, y);
+      });
+    }
+
+    ctx.textAlign = 'center';
+    ctx.font = `bold 13px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.primary;
+    ctx.fillText('PRESS ENTER OR ESC TO RETURN TO MENU', ARENA_WIDTH / 2, 568);
+
+    ctx.restore();
+  }
+
+  public renderStatsScreen(stats: PlayerStats): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+
+    ctx.fillStyle = ARCADE_THEME.background;
+    ctx.fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
+    this.drawStarfield();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.font = `bold 28px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.cyan;
+    ctx.fillText('ISTQB STUDY STATISTICS', ARENA_WIDTH / 2, 40);
+
+    // Summary metrics box
+    ctx.strokeStyle = ARCADE_THEME.hudDivider;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(50, 72, 700, 118);
+
+    const accuracy =
+      stats.totalShots > 0
+        ? Math.round((stats.totalCorrectHits / stats.totalShots) * 100)
+        : 0;
+
+    ctx.font = `bold 15px ${ARCADE_THEME.fontFamily}`;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = ARCADE_THEME.primary;
+    ctx.fillText(`MISSIONS PLAYED: ${stats.gamesPlayed}`, 80, 104);
+    ctx.fillText(`QUESTIONS CLEARED: ${stats.totalQuestionsCleared}`, 80, 134);
+    ctx.fillText(`SHOOTING ACCURACY: ${accuracy}%`, 80, 164);
+
+    ctx.fillStyle = ARCADE_THEME.amber;
+    ctx.fillText(`HIGHEST SCORE: ${stats.bestScore}`, 440, 104);
+    ctx.fillText(`BEST COMBO STREAK: x${stats.bestCombo}`, 440, 134);
+    ctx.fillText(
+      `HITS / SHOTS: ${stats.totalCorrectHits} / ${stats.totalShots}`,
+      440,
+      164
+    );
+
+    // Chapter mastery section
+    ctx.textAlign = 'center';
+    ctx.font = `bold 16px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.primary;
+    ctx.fillText('SYLLABUS CHAPTER ACCURACY (CTFL v4.0)', ARENA_WIDTH / 2, 224);
+
+    const chapters: readonly IstqbChapter[] = [1, 2, 3, 4, 5, 6];
+    const barX = 290;
+    const barWidth = 340;
+    const barHeight = 20;
+
+    chapters.forEach((chapter, idx) => {
+      const y = 264 + idx * 46;
+      const stat = stats.chapterStats[chapter];
+      const pct =
+        stat.attempted > 0 ? Math.round((stat.correct / stat.attempted) * 100) : 0;
+
+      ctx.font = `bold 13px ${ARCADE_THEME.fontFamily}`;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = ARCADE_THEME.labelText;
+      ctx.fillText(CHAPTER_LABELS[chapter], 54, y);
+
+      // Bar background
+      ctx.fillStyle = '#111A11';
+      ctx.fillRect(barX, y - barHeight / 2, barWidth, barHeight);
+      ctx.strokeStyle = ARCADE_THEME.hudDivider;
+      ctx.strokeRect(barX, y - barHeight / 2, barWidth, barHeight);
+
+      // Fill bar
+      if (stat.attempted > 0) {
+        ctx.fillStyle =
+          pct >= 75
+            ? ARCADE_THEME.primary
+            : pct >= 50
+              ? ARCADE_THEME.amber
+              : ARCADE_THEME.danger;
+        ctx.fillRect(barX + 1, y - barHeight / 2 + 1, Math.round(((barWidth - 2) * pct) / 100), barHeight - 2);
+      }
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = stat.attempted > 0 ? ARCADE_THEME.cyan : ARCADE_THEME.mutedText;
+      const summaryLabel =
+        stat.attempted > 0 ? `${pct}% (${stat.correct}/${stat.attempted})` : 'N/A';
+      ctx.fillText(summaryLabel, 746, y);
+    });
+
+    ctx.textAlign = 'center';
+    ctx.font = `bold 13px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.primary;
+    ctx.fillText('PRESS ENTER OR ESC TO RETURN TO MENU', ARENA_WIDTH / 2, 566);
+
+    ctx.restore();
+  }
+
+  public renderNameEntryOverlay(
+    score: number,
+    playerName: string,
+    elapsedTime: number
+  ): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+
+    ctx.fillStyle = ARCADE_THEME.background;
+    ctx.fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
+    this.drawStarfield();
+
+    const boxWidth = 520;
+    const boxHeight = 290;
+    const boxX = (ARENA_WIDTH - boxWidth) / 2;
+    const boxY = (ARENA_HEIGHT - boxHeight) / 2;
+
+    ctx.fillStyle = '#050A05';
+    ctx.fillRect(boxX, boxY, boxWidth, boxHeight);
+    ctx.strokeStyle = ARCADE_THEME.amber;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(boxX, boxY, boxWidth, boxHeight);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.font = `bold 28px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.amber;
+    ctx.fillText('NEW TOP 20 RECORD!', ARENA_WIDTH / 2, boxY + 46);
+
+    ctx.font = `bold 18px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.primary;
+    ctx.fillText(`SCORE: ${score}`, ARENA_WIDTH / 2, boxY + 88);
+
+    ctx.font = `bold 14px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.cyan;
+    ctx.fillText('ENTER YOUR PILOT NAME (MAX 12 CHARS):', ARENA_WIDTH / 2, boxY + 132);
+
+    // Input box
+    const inputW = 320;
+    const inputH = 44;
+    const inputX = (ARENA_WIDTH - inputW) / 2;
+    const inputY = boxY + 158;
+
+    ctx.fillStyle = ARCADE_THEME.background;
+    ctx.fillRect(inputX, inputY, inputW, inputH);
+    ctx.strokeStyle = ARCADE_THEME.primary;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(inputX, inputY, inputW, inputH);
+
+    const cursor = Math.floor(elapsedTime * 3) % 2 === 0 ? '_' : ' ';
+    ctx.font = `bold 24px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.labelText;
+    ctx.fillText(`${playerName}${cursor}`, ARENA_WIDTH / 2, inputY + inputH / 2 + 1);
+
+    ctx.font = `bold 12px ${ARCADE_THEME.fontFamily}`;
+    ctx.fillStyle = ARCADE_THEME.mutedText;
+    ctx.fillText(
+      'ENTER: SAVE RECORD   |   BACKSPACE: DELETE   |   ESC: CANCEL',
+      ARENA_WIDTH / 2,
+      boxY + 250
+    );
 
     ctx.restore();
   }
@@ -374,14 +708,17 @@ export class CanvasRenderer {
     }
   }
 
-  private drawGameOverOverlay(state: GameState): void {
+  private drawGameOverOverlay(
+    state: GameState,
+    qualifiesForHighScore: boolean
+  ): void {
     const ctx = this.ctx;
 
     ctx.fillStyle = ARCADE_THEME.overlayBackdrop;
     ctx.fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
 
-    const boxWidth = 460;
-    const boxHeight = 250;
+    const boxWidth = 480;
+    const boxHeight = 266;
     const boxX = (ARENA_WIDTH - boxWidth) / 2;
     const boxY = (ARENA_HEIGHT - boxHeight) / 2;
 
@@ -397,7 +734,7 @@ export class CanvasRenderer {
 
     ctx.font = `bold 34px ${ARCADE_THEME.fontFamily}`;
     ctx.fillStyle = ARCADE_THEME.danger;
-    ctx.fillText('GAME OVER', ARENA_WIDTH / 2, boxY + 48);
+    ctx.fillText('GAME OVER', ARENA_WIDTH / 2, boxY + 46);
 
     const accuracy =
       state.totalShots > 0
@@ -406,16 +743,25 @@ export class CanvasRenderer {
 
     ctx.font = `bold 16px ${ARCADE_THEME.fontFamily}`;
     ctx.fillStyle = ARCADE_THEME.primary;
-    ctx.fillText(`FINAL SCORE: ${state.score}`, ARENA_WIDTH / 2, boxY + 104);
+    ctx.fillText(`FINAL SCORE: ${state.score}`, ARENA_WIDTH / 2, boxY + 100);
     ctx.fillText(
       `QUESTIONS CLEARED: ${state.questionsAnswered}`,
       ARENA_WIDTH / 2,
-      boxY + 134
+      boxY + 130
     );
-    ctx.fillText(`ACCURACY: ${accuracy}%`, ARENA_WIDTH / 2, boxY + 164);
+    ctx.fillText(`ACCURACY: ${accuracy}%`, ARENA_WIDTH / 2, boxY + 160);
 
-    ctx.font = `bold 15px ${ARCADE_THEME.fontFamily}`;
-    ctx.fillStyle = ARCADE_THEME.amber;
-    ctx.fillText('PRESS ENTER TO PLAY AGAIN', ARENA_WIDTH / 2, boxY + 214);
+    ctx.font = `bold 14px ${ARCADE_THEME.fontFamily}`;
+    if (qualifiesForHighScore) {
+      ctx.fillStyle = ARCADE_THEME.amber;
+      ctx.fillText('NEW TOP 20 SCORE! PRESS ENTER TO SAVE', ARENA_WIDTH / 2, boxY + 206);
+      ctx.fillStyle = ARCADE_THEME.mutedText;
+      ctx.fillText('PRESS ESC FOR MAIN MENU', ARENA_WIDTH / 2, boxY + 234);
+    } else {
+      ctx.fillStyle = ARCADE_THEME.amber;
+      ctx.fillText('PRESS ENTER TO PLAY AGAIN', ARENA_WIDTH / 2, boxY + 206);
+      ctx.fillStyle = ARCADE_THEME.mutedText;
+      ctx.fillText('PRESS ESC FOR MAIN MENU', ARENA_WIDTH / 2, boxY + 234);
+    }
   }
 }
