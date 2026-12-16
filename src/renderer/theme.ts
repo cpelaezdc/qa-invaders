@@ -1,0 +1,17 @@
+export const ARCADE_THEME = {
+  background: '#000000',
+  primary: '#39FF14',
+  cyan: '#00F0FF',
+  amber: '#FFB000',
+  danger: '#FF3131',
+  laser: '#FFFFFF',
+  bonusPrimary: '#FFD700',
+  bonusAccent: '#39FF14',
+  mutedText: '#66AA66',
+  labelBackground: 'rgba(0, 0, 0, 0.88)',
+  labelText: '#FFFFFF',
+  hudDivider: 'rgba(57, 255, 20, 0.45)',
+  overlayBackdrop: 'rgba(0, 0, 0, 0.82)',
+  enemyVariantColors: ['#00F0FF', '#FFB000', '#FF66FF', '#39FF14'] as const,
+  fontFamily: '"Courier New", Courier, monospace',
+} as const;
