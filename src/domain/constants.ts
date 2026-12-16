@@ -18,3 +18,12 @@ export const LASER_HORIZONTAL_HEIGHT = 16;
 
 export const ENEMY_WIDTH = 36;
 export const ENEMY_HEIGHT = 28;
+export const ENEMY_PATROL_MIN_Y = 70;
+export const ENEMY_PATROL_MAX_Y = 380;
+export const BASE_ENEMY_SPEED_X = 75;
+
+export const BASE_HIT_POINTS = 100;
+export const INITIAL_COMBO = 1;
+export const MAX_COMBO = 5;
+
+export const FEEDBACK_DURATION = 2.0;

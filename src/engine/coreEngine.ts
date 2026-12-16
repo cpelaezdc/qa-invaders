@@ -1,6 +1,11 @@
 import {
   ARENA_HEIGHT,
   ARENA_WIDTH,
+  BASE_HIT_POINTS,
+  ENEMY_PATROL_MAX_Y,
+  ENEMY_PATROL_MIN_Y,
+  FEEDBACK_DURATION,
+  INITIAL_COMBO,
   INITIAL_LIVES,
   INVULNERABILITY_DURATION,
   LASER_HORIZONTAL_HEIGHT,
@@ -8,6 +13,7 @@ import {
   LASER_SPEED,
   LASER_VERTICAL_HEIGHT,
   LASER_VERTICAL_WIDTH,
+  MAX_COMBO,
   PLAYER_HEIGHT,
   PLAYER_INITIAL_X,
   PLAYER_INITIAL_Y,
@@ -83,6 +89,16 @@ export function createInitialState(): GameState {
     },
     laser: null,
     enemies: [],
+    score: 0,
+    combo: INITIAL_COMBO,
+    questionsAnswered: 0,
+    totalShots: 0,
+    correctHits: 0,
+    currentQuestion: null,
+    usedQuestionIds: [],
+    feedbackMessage: null,
+    feedbackTimer: 0,
+    waveScore: 0,
   };
 }
 
@@ -101,10 +117,20 @@ export function updateEngine(
 
   const events: EngineEvent[] = [];
   let status: GameStatus = state.status;
+  let score = state.score;
+  let combo = state.combo;
+  let questionsAnswered = state.questionsAnswered;
+  let totalShots = state.totalShots;
+  let correctHits = state.correctHits;
+  let waveScore = state.waveScore ?? 0;
+  let feedbackTimer = Math.max(0, state.feedbackTimer - deltaTime);
+  let feedbackMessage: string | null =
+    feedbackTimer === 0 ? null : state.feedbackMessage;
 
   // Clone mutable entities to preserve immutability of the input state
   const player: PlayerShip = { ...state.player };
   const enemies: EnemyShip[] = state.enemies.map((enemy) => ({ ...enemy }));
+  const usedQuestionIds: string[] = [...state.usedQuestionIds];
   let laser: LaserBeam | null = state.laser ? { ...state.laser } : null;
 
   // 1. Update invulnerability timer
@@ -135,11 +161,34 @@ export function updateEngine(
     player.y = clamp(player.y, 0, ARENA_HEIGHT - player.height);
   }
 
-  // 3. Advance active enemies
+  // 3. Advance active enemies and bounce off arena horizontal and patrol vertical bounds
   for (const enemy of enemies) {
     if (!enemy.active) continue;
+
+    const prevY = enemy.y;
+    const wasWithinPatrolY =
+      prevY >= ENEMY_PATROL_MIN_Y && prevY + enemy.height <= ENEMY_PATROL_MAX_Y;
+
     enemy.x += enemy.vx * deltaTime;
     enemy.y += enemy.vy * deltaTime;
+
+    if (enemy.x <= 0) {
+      enemy.x = 0;
+      enemy.vx = -enemy.vx;
+    } else if (enemy.x + enemy.width >= ARENA_WIDTH) {
+      enemy.x = ARENA_WIDTH - enemy.width;
+      enemy.vx = -enemy.vx;
+    }
+
+    if (wasWithinPatrolY) {
+      if (enemy.y <= ENEMY_PATROL_MIN_Y) {
+        enemy.y = ENEMY_PATROL_MIN_Y;
+        enemy.vy = -enemy.vy;
+      } else if (enemy.y + enemy.height >= ENEMY_PATROL_MAX_Y) {
+        enemy.y = ENEMY_PATROL_MAX_Y - enemy.height;
+        enemy.vy = -enemy.vy;
+      }
+    }
   }
 
   // 4. Advance existing active laser and deactivate if completely outside arena bounds
@@ -168,6 +217,7 @@ export function updateEngine(
   // 5. Spawn new laser when fire is active and no laser is currently active
   if (input.fire && (!laser || !laser.active)) {
     laser = createLaserFromPlayer(player);
+    totalShots += 1;
     events.push({ type: 'LASER_FIRED' });
   }
 
@@ -180,17 +230,51 @@ export function updateEngine(
         enemy.active = false;
 
         if (enemy.isCorrect) {
+          correctHits += 1;
+          const pointsAwarded = BASE_HIT_POINTS * combo;
+          score += pointsAwarded;
+          waveScore += pointsAwarded;
+          combo = Math.min(MAX_COMBO, combo + 1);
+
           events.push({
             type: 'HIT_CORRECT',
             enemyId: enemy.id,
             term: enemy.term,
           });
+
+          if (state.currentQuestion !== null) {
+            const hasRemainingCorrect = enemies.some(
+              (candidate) => candidate.active && candidate.isCorrect
+            );
+            if (!hasRemainingCorrect) {
+              for (const remaining of enemies) {
+                remaining.active = false;
+              }
+              questionsAnswered += 1;
+              events.push({
+                type: 'WAVE_CLEARED',
+                questionId: state.currentQuestion.id,
+                scoreAwarded: waveScore,
+              });
+              waveScore = 0;
+            }
+          }
         } else {
           player.lives = Math.max(0, player.lives - 1);
+          combo = INITIAL_COMBO;
+          feedbackMessage = enemy.explanation
+            ? `WRONG: ${enemy.term} — ${enemy.explanation}`
+            : `WRONG: ${enemy.term}`;
+          feedbackTimer = FEEDBACK_DURATION;
+
           events.push({
             type: 'HIT_INCORRECT',
             enemyId: enemy.id,
             term: enemy.term,
+          });
+          events.push({
+            type: 'FEEDBACK_TRIGGERED',
+            message: feedbackMessage,
           });
 
           if (player.lives === 0) {
@@ -210,6 +294,7 @@ export function updateEngine(
       if (checkAABBCollision(player, enemy)) {
         player.lives = Math.max(0, player.lives - 1);
         player.invulnerableTimer = INVULNERABILITY_DURATION;
+        combo = INITIAL_COMBO;
         events.push({
           type: 'PLAYER_COLLISION',
           enemyId: enemy.id,
@@ -230,6 +315,16 @@ export function updateEngine(
       player,
       laser,
       enemies,
+      score,
+      combo,
+      questionsAnswered,
+      totalShots,
+      correctHits,
+      currentQuestion: state.currentQuestion,
+      usedQuestionIds,
+      feedbackMessage,
+      feedbackTimer,
+      waveScore,
     },
     events,
   };

@@ -28,10 +28,27 @@ export interface LaserBeam extends Rect {
   active: boolean;
 }
 
+export type IstqbChapter = 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface DistractorOption {
+  term: string;
+  explanation: string;
+}
+
+export interface IstqbQuestion {
+  id: string;
+  chapter: IstqbChapter;
+  kLevel: 'K1';
+  prompt: string;
+  correctTerms: string[];
+  distractors: DistractorOption[];
+}
+
 export interface EnemyShip extends Rect {
   id: string;
   term: string;
   isCorrect: boolean;
+  explanation?: string;
   vx: number;
   vy: number;
   active: boolean;
@@ -42,6 +59,8 @@ export type EngineEvent =
   | { type: 'HIT_CORRECT'; enemyId: string; term: string }
   | { type: 'HIT_INCORRECT'; enemyId: string; term: string }
   | { type: 'PLAYER_COLLISION'; enemyId: string }
+  | { type: 'WAVE_CLEARED'; questionId: string; scoreAwarded: number }
+  | { type: 'FEEDBACK_TRIGGERED'; message: string }
   | { type: 'GAME_OVER' };
 
 export interface GameState {
@@ -49,6 +68,16 @@ export interface GameState {
   player: PlayerShip;
   laser: LaserBeam | null;
   enemies: EnemyShip[];
+  score: number;
+  combo: number;
+  questionsAnswered: number;
+  totalShots: number;
+  correctHits: number;
+  currentQuestion: IstqbQuestion | null;
+  usedQuestionIds: string[];
+  feedbackMessage: string | null;
+  feedbackTimer: number;
+  waveScore?: number;
 }
 
 export interface EngineUpdateResult {
